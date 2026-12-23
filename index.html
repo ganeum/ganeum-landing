@@ -70,8 +70,8 @@
       cursor: pointer;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 18px;
+      justify-content: center;
+      gap: 10px;
       border-radius: 14px;
       background: var(--ink);
       color: white;
@@ -84,6 +84,7 @@
     }
     .stores button:hover { background: var(--teal); color: white; }
     .stores button:active { opacity: .92; }
+    .store-icon { flex: none; width: 23px; height: 23px; }
     .toast {
       position: fixed;
       z-index: 10;
@@ -218,9 +219,7 @@
     footer .brand img { width: 40px; }
     .notes { color: var(--muted); font-size: 15px; padding-top: 6px; }
     .notes p + p { margin-top: 6px; }
-    .notes a, .github { display: inline-flex; align-items: center; min-height: 44px; }
-    .github { margin-left: auto; font-weight: 650; gap: 6px; }
-    .github .symbol { width: 17px; height: 17px; }
+    .notes a { display: inline-flex; align-items: center; min-height: 44px; }
     @media (min-width: 900px) and (min-height: 680px) {
       .scene.current .frame { position: absolute; inset: 0 50% 0 var(--gutter); z-index: 1; }
       .scene.current .pin { position: sticky; top: max(0px, 50svh - 470px); height: min(100svh, 940px); }
@@ -263,7 +262,7 @@
       .hero > p, .catalog p, .download p { margin-top: 19px; font-size: clamp(17px, 4.65vw, 21px); }
       .stores { gap: 8px; margin: 26px auto 0; width: min(88vw, 360px); }
       .stores button { flex: 1; gap: 6px; min-width: 0; min-height: 54px; padding: 0 clamp(12px, 4.2vw, 20px); font-size: clamp(15px, 4.15vw, 17px); }
-      .stores .symbol { width: 19px; height: 19px; }
+      .store-icon { width: 20px; height: 20px; }
       .hero-product { --width: min(82vw, 365px); height: calc(var(--width) * 1.145); margin-top: 48px; }
       .scene { display: flex; align-items: center; flex-direction: column; padding: 86px 0 0; gap: 44px; }
       .copy { padding: 0; width: min(87%, 420px); }
@@ -301,15 +300,15 @@
       .rating .number { display: block; }
       .download { padding: 70px 0 88px; }
       .download > img { width: 138px; margin-bottom: 20px; }
-      footer { display: grid; grid-template-columns: 1fr auto; gap: 16px; padding: 36px 0 44px; }
-      .github { grid-area: 1 / 2; }
-      .notes { grid-column: 1 / -1; font-size: 14px; padding-top: 0; }
+      footer { display: grid; gap: 16px; padding: 36px 0 44px; }
+      .notes { font-size: 14px; padding-top: 0; }
     }
   </style>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
-    <symbol id="arrow" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+    <symbol id="app-store" viewBox="0 0 18 20"><path fill="currentColor" d="M14.94 10.6c-.02-2.16 1.76-3.2 1.84-3.25-1-1.47-2.56-1.67-3.12-1.69-1.33-.13-2.59.78-3.26.78-.67 0-1.71-.76-2.81-.74-1.45.02-2.78.84-3.53 2.14-1.5 2.61-.38 6.47 1.08 8.59.71 1.04 1.56 2.2 2.67 2.16 1.07-.04 1.48-.69 2.77-.69 1.29 0 1.66.69 2.79.67 1.15-.02 1.88-1.05 2.58-2.1.81-1.2 1.15-2.37 1.17-2.43-.03-.01-2.24-.86-2.26-3.41ZM12.79 3.93c.59-.72.99-1.71.88-2.7-.85.03-1.88.57-2.49 1.28-.55.63-1.03 1.64-.9 2.61.95.07 1.92-.48 2.51-1.19Z"/></symbol>
+    <symbol id="google-play" viewBox="0 0 256 283"><path fill="#ea4335" d="M119.553 134.916L1.06 259.061a32.14 32.14 0 0 0 47.062 19.071l133.327-75.934z"/><path fill="#fbbc04" d="M239.37 113.814L181.715 80.79l-64.898 56.95l65.162 64.28l57.216-32.67a31.345 31.345 0 0 0 0-55.537z"/><path fill="#4285f4" d="M1.06 23.487A30.6 30.6 0 0 0 0 31.61v219.327a32.3 32.3 0 0 0 1.06 8.124l122.555-120.966z"/><path fill="#34a853" d="m120.436 141.274l61.278-60.483L48.564 4.503A32.85 32.85 0 0 0 32.051 0C17.644-.028 4.978 9.534 1.06 23.399z"/></symbol>
   </svg>
   <header>
     <nav aria-label="가늠 소개">
@@ -324,8 +323,8 @@
       <h1>지금 이 가격, <em>싼 걸까요?</em></h1>
       <p>내가 본 가격을<br class="small-break"> 공공 가격 데이터와 비교해요.</p>
       <div class="stores">
-        <button type="button" aria-label="App Store에서 가늠 내려받기">App Store<svg class="symbol" aria-hidden="true"><use href="#arrow"/></svg></button>
-        <button type="button" aria-label="Google Play에서 가늠 내려받기">Google Play<svg class="symbol" aria-hidden="true"><use href="#arrow"/></svg></button>
+        <button type="button" aria-label="App Store에서 가늠 내려받기"><svg class="store-icon" aria-hidden="true"><use href="#app-store"/></svg>App Store</button>
+        <button type="button" aria-label="Google Play에서 가늠 내려받기"><svg class="store-icon" aria-hidden="true"><use href="#google-play"/></svg>Google Play</button>
       </div>
       <figure class="hero-product">
         <img class="hero-screen" src="assets/screens/result-expensive.webp" alt="신라면 5개입 4,480원은 개당 약 896원으로 마트 기준가보다 8% 비싼 편이에요." width="834" height="1756" fetchpriority="high">
@@ -452,8 +451,8 @@
       <h2>다음 장보기엔<br class="small-break"> 가늠에 물어봐요</h2>
       <p>가입하지 않아도 바로 쓸 수 있어요.</p>
       <div class="stores">
-        <button type="button" aria-label="App Store에서 가늠 내려받기">App Store<svg class="symbol" aria-hidden="true"><use href="#arrow"/></svg></button>
-        <button type="button" aria-label="Google Play에서 가늠 내려받기">Google Play<svg class="symbol" aria-hidden="true"><use href="#arrow"/></svg></button>
+        <button type="button" aria-label="App Store에서 가늠 내려받기"><svg class="store-icon" aria-hidden="true"><use href="#app-store"/></svg>App Store</button>
+        <button type="button" aria-label="Google Play에서 가늠 내려받기"><svg class="store-icon" aria-hidden="true"><use href="#google-play"/></svg>Google Play</button>
       </div>
     </section>
   </main>
@@ -464,7 +463,6 @@
       <p>화면 속 가격은 예시예요.</p>
       <a href="https://toss.im/tossface/copyright">품목 이모지: 토스페이스 © Viva Republica</a>
     </div>
-    <a class="github" href="https://github.com/ganeum/ganeum-server">GitHub<svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
   </footer>
   <p class="toast" role="status"></p>
   <script>
