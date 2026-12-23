@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#E9F4F7">
+  <title>가늠 | 지금 이 가격, 싼 걸까요?</title>
+  <meta name="description" content="장보다가 본 가격을 가늠에 물어봐요. 공공 가격 데이터와 단위가격을 비교하고, 기준가의 출처와 조사일도 확인해요.">
+  <link rel="canonical" href="https://ganeum.github.io/ganeum-landing/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:url" content="https://ganeum.github.io/ganeum-landing/">
+  <meta property="og:title" content="가늠 | 지금 이 가격, 싼 걸까요?">
+  <meta property="og:description" content="장보다가 본 가격을 공공 가격 데이터와 비교해요.">
+  <meta property="og:image" content="https://ganeum.github.io/ganeum-landing/assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/icon.png">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&amp;display=swap">
+  <style>
+    :root {
+      --ink: #1A3D48;
+      --teal: #3B7C8F;
+      --wash: #E9F4F7;
+      --muted: #5A7A84;
+      --card: #F2F4F6;
+      --line: #E5E8EB;
+      --gold: #E9AD3E;
+      --expensive: #C0453A;
+      --expensive-bg: #FEF2F1;
+      --cheap: #2D8A5E;
+      --cheap-bg: #EDFAF4;
+      --page: min(1120px, 88%);
+      color: var(--ink);
+      background: white;
+      font-family: 'Pretendard Variable', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+      word-break: keep-all;
+      letter-spacing: -.025em;
+      line-height: 1.5;
+      scrollbar-color: var(--teal) var(--wash);
+      caret-color: var(--teal);
+      -webkit-text-size-adjust: 100%;
+    }
+    * { box-sizing: border-box; }
+    body, h1, h2, p, figure, dl, dd { margin: 0; }
+    img, svg { display: block; }
+    ::selection { background: var(--gold); color: var(--ink); }
+    a { text-decoration: none; color: inherit; text-underline-offset: .22em; }
+    :focus-visible { outline: 3px solid var(--teal); outline-offset: 5px; }
+    .number { font-family: 'JetBrains Mono', monospace; letter-spacing: -.04em; }
+    .symbol { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+    .brand { display: inline-flex; gap: 5px; align-items: center; font-weight: 830; font-size: 28px; letter-spacing: -.04em; }
+    .brand img { width: 49px; }
+    header, .hero { background: var(--wash); }
+    nav { width: var(--page); height: 90px; margin: auto; display: flex; align-items: center; gap: 36px; }
+    nav .brand { margin-right: auto; }
+    nav a { display: flex; align-items: center; min-height: 44px; font-weight: 650; }
+    nav a:hover, footer a:hover { text-decoration: underline; }
+    .hero { text-align: center; padding-top: clamp(48px, 7svh, 92px); overflow: clip; }
+    h1, h2 { font-weight: 790; line-height: 1.2; letter-spacing: -.04em; text-wrap: balance; }
+    h1 { font-size: clamp(60px, 6.25vw, 94px); }
+    em { font-style: normal; color: var(--teal); }
+    .hero > p, .catalog p, .download p { font-size: clamp(20px, 1.7vw, 25px); font-weight: 530; margin-top: 18px; }
+    .small-break { display: none; }
+    .stores { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 32px; }
+    .stores button {
+      border: 0;
+      font: inherit;
+      letter-spacing: inherit;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      border-radius: 14px;
+      background: var(--ink);
+      color: white;
+      font-size: 18px;
+      font-weight: 670;
+      letter-spacing: -.01em;
+      padding: 0 22px;
+      min-height: 58px;
+      min-width: 172px;
+    }
+    .stores button:hover { background: var(--teal); color: white; }
+    .stores button:active { opacity: .92; }
+    .toast {
+      position: fixed;
+      z-index: 10;
+      inset: auto 0 max(28px, env(safe-area-inset-bottom));
+      width: fit-content;
+      max-width: calc(100% - 40px);
+      margin-inline: auto;
+      padding: 14px 20px;
+      border-radius: 12px;
+      background: white;
+      color: var(--ink);
+      font-weight: 650;
+      box-shadow: 0 12px 32px rgb(0 0 0 / .3);
+    }
+    .toast:empty { display: none; }
+    .hero-product {
+      --width: clamp(380px, 33vw, 480px);
+      --bubble-gap: clamp(16px, 2.2vw, 36px);
+      position: relative;
+      width: var(--width);
+      height: calc(var(--width) * .90);
+      margin: clamp(50px, 7svh, 84px) auto 0;
+    }
+    .hero-screen { width: 100%; height: auto; }
+    .question, .answer {
+      position: absolute;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 20px 25px;
+      width: max-content;
+      border-radius: 28px;
+      text-align: left;
+      font-size: clamp(19px, 1.7vw, 25px);
+      line-height: 1.4;
+      font-weight: 650;
+    }
+    .question { right: calc(100% + var(--bubble-gap)); top: 18%; background: var(--teal); color: white; border-top-right-radius: 6px; }
+    .question img { width: 2.8em; }
+    .answer { left: calc(100% + var(--bubble-gap)); top: 59%; background: white; border-top-left-radius: 6px; }
+    .answer img { width: 3.6em; margin-left: -8px; }
+    .answer strong { color: var(--expensive); }
+    .story { --gutter: max(4%, 50% - 555px); position: relative; }
+    .scene { display: grid; grid-template-columns: 1fr 1fr; align-items: center; min-height: clamp(680px, 100svh, 940px); padding-inline: var(--gutter); }
+    .compare { background: var(--expensive-bg); }
+    .save { background: var(--wash); }
+    .copy { grid-column: 2; grid-row: 1; padding-left: clamp(16px, 3vw, 54px); }
+    h2 { font-size: clamp(42px, 4.1vw, 62px); }
+    .copy > p { max-width: 22em; margin-top: 24px; font-size: clamp(19px, 1.55vw, 23px); font-weight: 520; line-height: 1.55; color: var(--muted); }
+    .compare .copy > p, .save .copy > p { color: var(--ink); }
+    .copy strong { color: var(--ink); font-weight: 710; }
+    .frame { grid-column: 1; grid-row: 1; }
+    .pin { display: grid; place-items: center; }
+    .screen { width: min(417px, 45svh, 92%); height: auto; }
+    .chat { display: grid; place-items: center; aspect-ratio: 834 / 1756; background: #15191B; border-radius: 15.5% / 7.36%; }
+    .chat img { width: calc(786 / 834 * 100%); height: auto; border-radius: 13.4% / 6.18%; }
+    .compare .chat {
+      width: min(96%, 520px);
+      aspect-ratio: 1 / 1.12;
+      border-radius: 15.5% 15.5% 0 0 / 13.84% 13.84% 0 0;
+      display: block;
+      overflow: clip;
+      background: linear-gradient(white 0 0) center bottom / calc(786 / 834 * 100%) 20% no-repeat, #15191B;
+      mask-image: linear-gradient(black 88%, transparent);
+    }
+    .compare .chat img {
+      margin: calc(26 / 834 * 100%) auto 0;
+      aspect-ratio: 786 / 804;
+      object-fit: cover;
+      object-position: top;
+      border-radius: 13.4% 13.4% 0 0 / 13.1% 13.1% 0 0;
+    }
+    .methods { margin-top: 36px; max-width: 440px; }
+    .method { display: grid; grid-template-columns: 25px 1fr 22px; align-items: center; gap: 12px 14px; padding: 17px 0; border-bottom: 1px solid var(--line); font-size: 21px; font-weight: 680; cursor: pointer; }
+    .method:hover, .method:has(:checked) { color: var(--teal); }
+    .method svg { width: 25px; height: 25px; }
+    .method input { accent-color: var(--teal); width: 20px; height: 20px; margin: 0; cursor: pointer; }
+    .method span { grid-column: 2 / -1; color: var(--muted); font-size: 18px; font-weight: 500; }
+    .method input:not(:checked) + span { display: none; }
+    .ask:has(#photo:checked, #manual:checked) .speech,
+    .ask:not(:has(#photo:checked)) .photo,
+    .ask:not(:has(#manual:checked)) .manual { display: none; }
+    .compare h2 { font-size: clamp(42px, 4.7vw, 68px); }
+    .comparison { display: grid; gap: 20px; margin: 34px 0; font-size: clamp(19px, 1.6vw, 24px); }
+    .comparison div { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; }
+    .comparison div::after { content: ''; margin-top: 8px; height: 12px; width: 100%; border-radius: 6px; background: var(--expensive); }
+    .comparison div + div::after { width: calc(830 / 896 * 100%); background: var(--muted); }
+    .comparison dt { font-weight: 650; }
+    .comparison dd { font-weight: 720; line-height: 1.12; }
+    .comparison .number { font-size: clamp(54px, 5.2vw, 78px); vertical-align: -0.04em; }
+    .comparison div:first-child dd, .verdict { color: var(--expensive); }
+    .online { line-height: 1.5; font-size: clamp(18px, 1.55vw, 23px); font-weight: 570; }
+    .online strong { font-weight: 760; }
+    .online small { display: block; margin-top: 8px; font-size: .85em; }
+    .scale { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-top: 30px; text-align: center; }
+    .scale div { padding: 14px 0; }
+    .scale div:first-child { border-radius: 14px 0 0 14px; }
+    .scale div:last-child { border-radius: 0 14px 14px 0; }
+    .cheap { background: var(--cheap-bg); color: var(--cheap); }
+    .normal { background: var(--wash); color: var(--teal); }
+    .expensive { background: var(--expensive-bg); color: var(--expensive); }
+    .scale dt { font-size: 20px; font-weight: 730; }
+    .scale dd { margin-top: 4px; font-size: 16px; font-weight: 550; color: var(--ink); }
+    .source { margin-top: 32px; display: grid; gap: 10px; font-size: 18px; }
+    .source div { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+    .source dt { font-weight: 640; }
+    .source dd { text-align: right; color: var(--muted); flex-shrink: 0; }
+    .source small { display: block; font-size: 15px; }
+    .record { display: flex; align-items: center; gap: 16px; margin-top: 32px; font-size: clamp(19px, 1.65vw, 24px); font-weight: 690; }
+    .record img { width: 64px; }
+    .catalog { padding: 100px 0; background: var(--card); text-align: center; overflow: clip; }
+    .catalog h2 { font-size: clamp(46px, 4.8vw, 72px); }
+    .shelf { width: min(1420px, 96%); display: flex; align-items: center; justify-content: space-around; margin-inline: auto; }
+    .shelf + .shelf { width: min(1300px, 88%); margin-top: 28px; }
+    .shelf img { width: min(6.3vw, 88px); }
+    .shelf img[src$=".png"] { max-width: 72px; }
+    .assortment { margin: 70px 0; }
+    .fresh { width: min(92%, 760px); margin: 38px auto 0; text-align: left; }
+    .fresh div { display: grid; grid-template-columns: 1fr 1fr auto; align-items: center; gap: 20px; padding: 18px 0; border-top: 1px solid var(--line); }
+    .fresh dt { font-size: 22px; font-weight: 700; }
+    .fresh dd { font-size: 21px; font-weight: 650; }
+    .fresh small { display: block; font-size: 16px; font-weight: 500; }
+    .fresh .rating { min-width: 174px; padding: 9px 14px; border-radius: 14px; font-weight: 710; text-align: center; }
+    .download { padding: 96px 24px 120px; text-align: center; color: white; background: var(--ink); }
+    .download > img { width: 180px; margin: 0 auto 26px; }
+    .download h2 { font-size: clamp(48px, 5vw, 74px); }
+    .download p { color: var(--wash); }
+    .download button:not(:hover) { background: white; color: var(--ink); }
+    .download :focus-visible { outline-color: var(--gold); }
+    footer { display: flex; gap: 48px; align-items: flex-start; margin: auto; width: var(--page); padding: 60px 0 72px; }
+    footer .brand { font-size: 23px; }
+    footer .brand img { width: 40px; }
+    .notes { color: var(--muted); font-size: 15px; padding-top: 6px; }
+    .notes p + p { margin-top: 6px; }
+    .notes a, .github { display: inline-flex; align-items: center; min-height: 44px; }
+    .github { margin-left: auto; font-weight: 650; gap: 6px; }
+    .github .symbol { width: 17px; height: 17px; }
+    @media (min-width: 900px) and (min-height: 680px) {
+      .scene.current .frame { position: absolute; inset: 0 50% 0 var(--gutter); z-index: 1; }
+      .scene.current .pin { position: sticky; top: max(0px, 50svh - 470px); height: min(100svh, 940px); }
+      .scene.current + .scene .frame, .scene:has(+ .current) .frame { visibility: hidden; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .stores button { transition: background-color .2s, color .2s, transform .2s; }
+      .stores button:active { transform: scale(.98); }
+    }
+    @media (max-width: 1200px) {
+      .hero-product { --bubble-gap: 16px; }
+      .question, .answer { padding: 16px; gap: 10px; font-size: 18px; }
+    }
+    @media (max-width: 1023px) {
+      .question, .answer { display: none; }
+    }
+    @media (max-width: 899px), (max-height: 679px) {
+      .scene { min-height: 0; padding-block: 70px; }
+      .screen { width: min(310px, 86%); }
+    }
+    @media (max-width: 899px) {
+      .copy { padding-left: 10px; }
+      .copy h2 { font-size: 38px; }
+      .source { font-size: 16px; }
+      .scale dt { font-size: 19px; }
+      .scale dd { font-size: 14px; }
+      .method { font-size: 19px; }
+      .comparison .number { font-size: 46px; }
+      footer { gap: 24px; }
+    }
+    @media (max-width: 719px) {
+      nav { height: 70px; gap: 20px; font-size: 14px; }
+      nav a:last-child { display: none; }
+      .brand { gap: 3px; font-size: 23px; }
+      .brand img { width: 39px; }
+      .hero { padding-top: 46px; }
+      h1 { font-size: clamp(44px, 14vw, 68px); line-height: 1.14; }
+      h1 em { display: block; }
+      .small-break { display: block; }
+      .hero > p, .catalog p, .download p { margin-top: 19px; font-size: clamp(17px, 4.65vw, 21px); }
+      .stores { gap: 8px; margin: 26px auto 0; width: min(88vw, 360px); }
+      .stores button { flex: 1; gap: 6px; min-width: 0; min-height: 54px; padding: 0 clamp(12px, 4.2vw, 20px); font-size: clamp(15px, 4.15vw, 17px); }
+      .stores .symbol { width: 19px; height: 19px; }
+      .hero-product { --width: min(82vw, 365px); height: calc(var(--width) * 1.145); margin-top: 48px; }
+      .scene { display: flex; align-items: center; flex-direction: column; padding: 86px 0 0; gap: 44px; }
+      .copy { padding: 0; width: min(87%, 420px); }
+      .copy h2, .catalog h2, .download h2 { font-size: clamp(34px, 9.5vw, 46px); }
+      .copy > p { font-size: 18px; margin-top: 18px; }
+      .methods, .comparison, .source, .record { margin-top: 26px; }
+      .method span { font-size: 16px; }
+      .comparison { gap: 16px; font-size: 17px; margin-bottom: 24px; }
+      .comparison .number { font-size: clamp(40px, 12vw, 56px); }
+      .comparison div::after { height: 9px; margin-top: 6px; }
+      .record { gap: 10px; }
+      .record img { width: 48px; }
+      .source { font-size: 15px; }
+      .source small { font-size: 14px; }
+      .scale { margin-top: 24px; }
+      .scale dd { font-size: clamp(12px, 3.65vw, 15px); }
+      .frame { width: min(79vw, 328px); container-type: inline-size; overflow: clip; }
+      .screen { width: 100%; }
+      .ask .frame { margin-bottom: 72px; }
+      .compare .chat { width: 100%; aspect-ratio: 1; border-radius: 15.5% 15.5% 0 0; mask-image: none; }
+      .basis .pin { max-height: 158cqw; }
+      .save .frame { margin-bottom: 72px; }
+      .catalog { padding: 72px 0; background: white; }
+      .shelf { width: 115%; margin-left: -7.5%; }
+      .shelf + .shelf { width: 99%; margin: 20px auto 0; }
+      .shelf img { width: min(12.2vw, 68px); }
+      .shelf img:nth-child(n+8), .shelf + .shelf img:nth-child(n+7) { display: none; }
+      .assortment { margin: 52px 0; }
+      .fresh { width: min(88%, 420px); margin-top: 28px; }
+      .fresh div { grid-template-columns: 1fr auto; gap: 8px; }
+      .fresh dt, .fresh dd { font-size: 18px; }
+      .fresh dt small { display: inline; margin-left: 8px; }
+      .fresh dd small { display: inline; margin-left: 8px; font-size: 14px; }
+      .fresh .rating { grid-column: 2; grid-row: 1 / 3; min-width: 86px; padding: 8px 6px; font-size: 19px; }
+      .rating .number { display: block; }
+      .download { padding: 70px 0 88px; }
+      .download > img { width: 138px; margin-bottom: 20px; }
+      footer { display: grid; grid-template-columns: 1fr auto; gap: 16px; padding: 36px 0 44px; }
+      .github { grid-area: 1 / 2; }
+      .notes { grid-column: 1 / -1; font-size: 14px; padding-top: 0; }
+    }
+  </style>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+  </svg>
+  <header>
+    <nav aria-label="가늠 소개">
+      <span class="brand"><img src="assets/mascot/happy-wash.svg" alt="">가늠</span>
+      <a href="#how">사용 방법</a>
+      <a href="#items">다루는 품목</a>
+      <a href="#download">앱 내려받기</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <h1>지금 이 가격, <em>싼 걸까요?</em></h1>
+      <p>내가 본 가격을<br class="small-break"> 공공 가격 데이터와 비교해요.</p>
+      <div class="stores">
+        <button type="button" aria-label="App Store에서 가늠 내려받기">App Store<svg class="symbol" aria-hidden="true"><use href="#arrow"/></svg></button>
+        <button type="button" aria-label="Google Play에서 가늠 내려받기">Google Play<svg class="symbol" aria-hidden="true"><use href="#arrow"/></svg></button>
+      </div>
+      <figure class="hero-product">
+        <img class="hero-screen" src="assets/screens/result-expensive.webp" alt="신라면 5개입 4,480원은 개당 약 896원으로 마트 기준가보다 8% 비싼 편이에요." width="834" height="1756" fetchpriority="high">
+        <div class="question" aria-hidden="true"><img src="assets/items/ramen.svg" alt=""><p>신라면 <span class="number">5</span>개입<br><span class="number">4,480</span>원이면 어때?</p></div>
+        <div class="answer" aria-hidden="true"><img src="assets/mascot/happy-white.svg" alt=""><p>개당 <span class="number">896</span>원으로<br>기준가보다 <strong><span class="number">8%</span> 비싸요.</strong></p></div>
+      </figure>
+    </section>
+
+    <div class="story" id="how">
+      <section class="scene ask">
+        <div class="copy">
+          <h2 class="speech">신라면 <span class="number">5</span>개입에<br><span class="number">4,480</span>원이라면?</h2>
+          <h2 class="photo">가격표만 찍어도<br>글자를 읽어요</h2>
+          <h2 class="manual">가격표에 적힌 대로<br>직접 입력해요</h2>
+          <p>마트에서 가격표를 보고 망설여질 때,<br>가느미에게 물어봐요.</p>
+          <div class="methods" role="radiogroup" aria-label="가늠에 물어보는 방법">
+            <label class="method">
+              <svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0m-7 7v4m-4 0h8"/></svg>
+              말로 물어보기
+              <input type="radio" name="method" checked aria-controls="preview" aria-label="말로 물어보기" aria-describedby="speech-note">
+              <span id="speech-note">“신라면 <span class="number">5</span>개입 <span class="number">4,480</span>원이면 괜찮아?”처럼 말하거나 글로 써요.</span>
+            </label>
+            <label class="method">
+              <svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h3l2-3h6l2 3h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/></svg>
+              가격표 찍기
+              <input type="radio" name="method" id="photo" aria-controls="preview" aria-label="가격표 찍기" aria-describedby="photo-note">
+              <span id="photo-note">휴대폰에서 글자를 읽고, 상품이 모호하면 되물어요. 사진은 서버로 보내지 않아요.</span>
+            </label>
+            <label class="method">
+              <svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 15 12-12a2 2 0 0 1 3 0l2 2a2 2 0 0 1 0 3L9 20l-6 1 1-6Zm10-10 5 5"/></svg>
+              직접 입력하기
+              <input type="radio" name="method" id="manual" aria-controls="preview" aria-label="직접 입력하기" aria-describedby="manual-note">
+              <span id="manual-note">품목과 규격을 고르고 가격표에 적힌 금액을 입력해요.</span>
+            </label>
+          </div>
+        </div>
+        <div class="frame">
+          <div class="pin" id="preview" aria-live="polite">
+            <div class="screen chat speech"><img src="assets/screens/chat-empty.webp" width="786" height="1704" alt="가느미에게 말하거나 글로 물어볼 수 있는 대화창"></div>
+            <div class="screen chat photo"><img src="assets/screens/chat-pricetag.webp" width="786" height="1704" alt="가격표를 읽고 섬유유연제 본품인지 리필인지 묻는 가느미"></div>
+            <img class="screen manual" src="assets/screens/input.webp" width="834" height="1756" alt="품목, 규격, 수량, 판매가격을 직접 입력하는 화면">
+          </div>
+        </div>
+      </section>
+
+      <section class="scene compare">
+        <div class="copy">
+          <h2>마트 기준가보다<br><span class="verdict"><span class="number">8%</span> 비싼 편이에요</span></h2>
+          <p>신라면 <span class="number">5</span>개입 <span class="number">4,480</span>원을<br>한 개 가격으로 바꿔 비교해요.</p>
+          <dl class="comparison">
+            <div><dt>내가 본 가격</dt><dd>개당 <span class="number">896</span>원</dd></div>
+            <div><dt>마트 기준가</dt><dd>개당 <span class="number">830</span>원</dd></div>
+          </dl>
+          <div class="online">
+            <p>같은 <span class="number">4,480</span>원도 온라인에선 <strong>보통</strong>이에요.<br>온라인 기준가가 개당 <span class="number">870</span>원이거든요.</p>
+            <small>기준가 대비 <span class="number">+3.0%</span> · <span class="number">11</span>월 <span class="number">7</span>일 수집한 판매글 <span class="number">28</span>개 기준</small>
+          </div>
+        </div>
+        <div class="frame"><div class="pin"><div class="screen chat"><img src="assets/screens/chat-verdict.webp" width="786" height="1704" alt="가느미의 답변: 마트 기준가보다 8% 비싸요. 온라인 기준가는 개당 870원으로 차이가 3.0%라 보통이에요."></div></div></div>
+      </section>
+
+      <section class="scene basis">
+        <div class="copy">
+          <h2>개당 <span class="number">830</span>원,<br>어떻게 정했을까요?</h2>
+          <p>한국소비자원이 <span class="number">10</span>월 <span class="number">9</span>일~<span class="number">23</span>일에 전국 <strong><span class="number">316</span>곳</strong>에서 조사한 신라면 가격의 중앙값이에요. <span class="number">5</span>개입에 <strong><span class="number">4,150</span>원</strong>이에요.</p>
+          <dl class="scale" aria-label="기준가와의 차이에 따른 판정">
+            <div class="cheap"><dt>저렴한 편</dt><dd><span class="number">−5%</span> 미만</dd></div>
+            <div class="normal"><dt>보통</dt><dd><span class="number">±5%</span> 이내</dd></div>
+            <div class="expensive"><dt>비싼 편</dt><dd><span class="number">+5%</span> 초과</dd></div>
+          </dl>
+          <dl class="source" aria-label="가격 출처와 갱신 주기">
+            <div><dt>한국소비자원 참가격</dt><dd><span class="number">2</span>주마다</dd></div>
+            <div><dt>한국농수산식품유통공사 KAMIS</dt><dd>평일마다</dd></div>
+            <div><dt>국가데이터처 온라인 수집 가격</dt><dd>매일<small>약 <span class="number">11</span>일 전 가격</small></dd></div>
+          </dl>
+        </div>
+        <div class="frame"><div class="pin"><img class="screen" src="assets/screens/result-expensive.webp" width="834" height="1756" alt="분석 결과의 마트 기준가, 전국 316곳의 중앙값과 단위가격 비교"></div></div>
+      </section>
+
+      <section class="scene save">
+        <div class="copy">
+          <h2>장을 보고 나면<br>산 가격을 기록해요</h2>
+          <p><strong>‘이 가격에 샀어요’</strong>를 누르고 실제로 결제한 금액과 구매일을 확인해요.</p>
+          <div class="record"><img src="assets/items/ramen.svg" alt=""><p>신라면 <span class="number">5</span>개입 <span class="number">4,480</span>원<br>기준가보다 약 <span class="number">330</span>원 비싸게 샀어요.</p></div>
+          <p>산 가격을 기록하면 이번 달에 얼마나 아꼈는지 가늠이 알려 줘요.</p>
+        </div>
+        <div class="frame"><div class="pin"><img class="screen" src="assets/screens/purchase.webp" width="834" height="1756" alt="이 가격에 샀어요 시트에서 신라면 5개입 결제 금액 4,480원과 구매일을 확인하고 기록하는 화면"></div></div>
+      </section>
+    </div>
+
+    <section class="catalog" id="items">
+      <div class="shelf" aria-hidden="true">
+        <img src="assets/items/broccoli.svg" alt=""><img src="assets/items/strawberry.svg" alt=""><img src="assets/items/milk.svg" alt=""><img src="assets/items/mackerel.svg" alt=""><img src="assets/items/egg.svg" alt=""><img src="assets/items/grape.svg" alt=""><img src="assets/items/carrot.svg" alt=""><img src="assets/items/bread.svg" alt=""><img src="assets/items/napa-cabbage.svg" alt=""><img src="assets/items/apple.svg" alt=""><img src="assets/items/shrimp.svg" alt=""><img src="assets/items/bean.svg" alt="">
+      </div>
+      <div class="shelf" aria-hidden="true">
+        <img src="assets/items/potato.svg" alt=""><img src="assets/items/pork-belly.svg" alt=""><img src="assets/items/cabbage.svg" alt=""><img src="assets/items/ramen.svg" alt=""><img src="assets/items/watermelon.svg" alt=""><img src="assets/items/rice.svg" alt=""><img src="assets/items/onion.svg" alt=""><img src="assets/items/cheese.svg" alt=""><img src="assets/items/cucumber.svg" alt=""><img src="assets/items/banana.svg" alt=""><img src="assets/items/eggplant.svg" alt="">
+      </div>
+      <div class="assortment">
+        <h2>라면부터<br class="small-break"> 생활용품까지</h2>
+        <p>품목 <span class="number">230</span>여 개, 상품 <span class="number">580</span>여 개를 비교해요.</p>
+        <dl class="fresh" aria-label="KAMIS 기준 신선식품 가격 비교 예시">
+          <div>
+            <dt>배추 <span class="number">1</span>포기<small>KAMIS</small></dt>
+            <dd><span class="number">3,190</span>원<small>기준가 <span class="number">3,480</span>원</small></dd>
+            <dd class="rating cheap"><span class="number">−8%</span> 저렴한 편</dd>
+          </div>
+          <div>
+            <dt>계란 <span class="number">30</span>구<small>KAMIS</small></dt>
+            <dd><span class="number">8,900</span>원<small>기준가 <span class="number">8,700</span>원</small></dd>
+            <dd class="rating normal"><span class="number">+2%</span> 보통</dd>
+          </div>
+        </dl>
+      </div>
+      <div class="shelf" aria-hidden="true">
+        <img src="assets/items/tomato.svg" alt=""><img src="assets/items/ice-cream.svg" alt=""><img src="assets/items/shampoo.svg" alt=""><img src="assets/items/squid.svg" alt=""><img src="assets/items/soap.png" alt=""><img src="assets/items/coffee.svg" alt=""><img src="assets/items/pineapple.svg" alt=""><img src="assets/items/garlic.svg" alt=""><img src="assets/items/toothpaste.svg" alt=""><img src="assets/items/chili.svg" alt=""><img src="assets/items/green-onion.svg" alt=""><img src="assets/items/crab.svg" alt="">
+      </div>
+      <div class="shelf" aria-hidden="true">
+        <img src="assets/items/toilet-paper.svg" alt=""><img src="assets/items/lemon.svg" alt=""><img src="assets/items/snack.svg" alt=""><img src="assets/items/detergent.svg" alt=""><img src="assets/items/beef.svg" alt=""><img src="assets/items/beer.svg" alt=""><img src="assets/items/kiwi.svg" alt=""><img src="assets/items/cooking-oil.svg" alt=""><img src="assets/items/avocado.svg" alt=""><img src="assets/items/enoki.svg" alt=""><img src="assets/items/orange.svg" alt="">
+      </div>
+    </section>
+
+    <section class="download" id="download">
+      <img src="assets/mascot/groceries-ink.svg" alt="">
+      <h2>다음 장보기엔<br class="small-break"> 가늠에 물어봐요</h2>
+      <p>가입하지 않아도 바로 쓸 수 있어요.</p>
+      <div class="stores">
+        <button type="button" aria-label="App Store에서 가늠 내려받기">App Store<svg class="symbol" aria-hidden="true"><use href="#arrow"/></svg></button>
+        <button type="button" aria-label="Google Play에서 가늠 내려받기">Google Play<svg class="symbol" aria-hidden="true"><use href="#arrow"/></svg></button>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <span class="brand"><img src="assets/mascot/happy-white.svg" alt="">가늠</span>
+    <div class="notes">
+      <p>데이터 출처: 한국소비자원 참가격, 한국농수산식품유통공사 KAMIS, 국가데이터처 온라인 수집 가격</p>
+      <p>화면 속 가격은 예시예요.</p>
+      <a href="https://toss.im/tossface/copyright">품목 이모지: 토스페이스 © Viva Republica</a>
+    </div>
+    <a class="github" href="https://github.com/ganeum/ganeum-server">GitHub<svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  </footer>
+  <p class="toast" role="status"></p>
+  <script>
+    const toast = document.querySelector('.toast');
+    let toastTimer;
+    for (const storeButton of document.querySelectorAll('.stores button')) {
+      storeButton.addEventListener('click', () => {
+        toast.textContent = '앱은 출시 준비 중이에요. 조금만 기다려 주세요.';
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { toast.textContent = ''; }, 4000);
+      });
+    }
+    const scenes = Array.from(document.querySelectorAll('.scene'));
+    const desktop = matchMedia('(min-width: 900px) and (min-height: 680px)');
+    let current;
+    function syncScreens() {
+      const center = innerHeight / 2;
+      const next = scenes.find(scene => {
+        const {top, bottom} = scene.getBoundingClientRect();
+        return top <= center && bottom > center;
+      });
+      if (current === next) return;
+      current?.classList.remove('current');
+      next?.classList.add('current');
+      current = next;
+    }
+    function updateMode() {
+      if (desktop.matches) {
+        syncScreens();
+        addEventListener('scroll', syncScreens, {passive: true});
+        addEventListener('resize', syncScreens);
+      } else {
+        removeEventListener('scroll', syncScreens);
+        removeEventListener('resize', syncScreens);
+        current?.classList.remove('current');
+        current = undefined;
+      }
+    }
+    desktop.addEventListener('change', updateMode);
+    updateMode();
+  </script>
+</body>
+</html>
