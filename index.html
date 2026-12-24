@@ -157,10 +157,20 @@
     .compare .turns img:nth-child(1) { clip-path: inset(14% 0 79.6%); }
     .compare .turns img:nth-child(2) { clip-path: inset(20.4% 0 52.4%); }
     .compare .turns img:nth-child(3) { clip-path: inset(83.9% 0 10.9%); }
-    .page { overflow: clip; background: white; border-bottom-left-radius: 14cqw; box-shadow: -2cqw 0 8cqw rgb(26 61 72 / .14); }
+    .page { background: white; }
     .page .scroll { transform: translateY(calc(var(--scroll, 1256) / -786 * 100cqw)); }
     .page .head { position: absolute; inset: 0 0 auto; height: calc(224 / 786 * 100cqw); overflow: clip; }
-    .status { clip-path: inset(0 0 93.4%); }
+    /* 캡처(너비 786px)에서 막대는 (72, 1208), 추이 그래프는 (72, 1484)에 있다. 같은 자리에 움직이는 것을 덮는다. */
+    .live { position: absolute; inset: 0; --scroll: 725; }
+    .bar, .plot { position: absolute; left: calc(72 / 786 * 100cqw); width: calc(642 / 786 * 100cqw); }
+    .bar { top: calc(1208 / 786 * 100cqw); height: calc(21 / 786 * 100cqw); border-radius: 99px; overflow: clip; background: #E6E8EC; box-shadow: 0 0 0 calc(3 / 786 * 100cqw) #F2F4F5; }
+    .bar::before { content: ''; position: absolute; inset: 0 43.6% 0 0; border-radius: 99px; background: var(--expensive); }
+    .bar::after { content: ''; position: absolute; inset: 0 auto 0 calc(50% - 2 / 786 * 100cqw); width: calc(4 / 786 * 100cqw); background: rgb(90 122 132 / .4); }
+    .plot { top: calc(1484 / 786 * 100cqw); height: calc(132 / 786 * 100cqw); background: #F2F4F5; }
+    .plot svg { width: 100%; height: 100%; overflow: visible; clip-path: inset(-20% -3% -10%); }
+    .plot .halo { fill: var(--expensive); opacity: .18; transform-box: fill-box; transform-origin: center; }
+    .basis.waiting .bar::before { transform: translateX(-101%); }
+    .basis.waiting .plot svg { clip-path: inset(-20% 100% -10% -3%); }
     .shade { background: rgb(26 61 72 / .5); opacity: 0; }
     .sheet { position: absolute; inset: calc(var(--top) / 786 * 100cqw) 0 0; overflow: clip; background: white; border-radius: 6.4cqw 6.4cqw 0 0; transform: translateY(101%); }
     .glass .sheet .cased { top: calc((var(--top) + 24) / -786 * 100cqw); }
@@ -173,9 +183,6 @@
     .compare:not(.waiting) :is(.blank, .turns img) { opacity: 1; transform: none; }
     .ask:has(#manual:checked) .shade, .save:not(.waiting) .shade { opacity: 1; }
     .ask:has(#manual:checked) .sheet, .save:not(.waiting) .sheet { transform: none; }
-    .basis:not(.waiting) .talk { transform: translateX(-26%); }
-    .basis.waiting .page { transform: translateX(112%); }
-    .basis.waiting .scroll { transform: none; }
     .spoken { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
     .methods { margin-top: 36px; max-width: 440px; }
     .method { display: grid; grid-template-columns: 25px 1fr 22px; align-items: center; gap: 12px 14px; padding: 17px 0; border-bottom: 1px solid var(--line); font-size: 21px; font-weight: 680; cursor: pointer; }
@@ -273,16 +280,16 @@
       .hero-screen { animation: rise .9s var(--ease) backwards; }
       .question { transform-origin: 100% 0; animation: say .5s var(--ease) .45s backwards; }
       .answer { transform-origin: 0 0; animation: say .5s var(--ease) 1.15s backwards; }
-      .talk, .page, .sheet { transition: transform .62s var(--glide); }
+      .sheet { transition: transform .62s var(--glide); }
       .shade { transition: opacity .45s; }
       .blank, .turns img { transition: opacity .2s, transform .2s; }
       .ask:has(#photo:checked) .turns img,
       .compare .turns img { transition: opacity .3s var(--wait), transform .6s var(--ease) var(--wait); }
-      .basis .talk, .basis .page { transition-delay: .3s; }
-      .basis .scroll { transition: transform 1.5s cubic-bezier(.5, 0, .2, 1) 1.4s; }
+      .basis.seen .bar::before { transition: transform .9s cubic-bezier(.22, .8, .3, 1) .15s; }
+      .basis.seen .plot svg { transition: clip-path 1.3s cubic-bezier(.33, .6, .4, 1) .55s; }
+      .basis.seen .halo { animation: halo 1s ease-in-out 1.8s 4 alternate; }
       .save .shade, .save .sheet { transition-delay: .55s; }
       .save.seen .touch { animation: press .55s ease-out .1s; }
-      .scene.waiting .glass * { transition: none; }
       .gauge:not(.resting) .scale { transition: clip-path .75s var(--glide) .15s; }
       .marker { transition: background-color .3s; }
       .marker::after { transition: border-color .3s; }
@@ -305,6 +312,7 @@
     @keyframes swap { from { opacity: .15; transform: translateY(10px); } }
     @keyframes stamp { from { transform: scale(1.14); } }
     @keyframes press { from { opacity: 0; transform: scale(1.5); } 45% { opacity: 1; transform: none; } to { opacity: 0; transform: scale(.9); } }
+    @keyframes halo { to { opacity: .35; transform: scale(1.6); } }
     @keyframes drift { to { transform: translateX(calc(-100% / 3)); } }
     @keyframes nod { 25% { transform: rotate(-7deg); } 60% { transform: rotate(4deg); } }
     @media (max-width: 1200px) {
@@ -364,7 +372,7 @@
       .phone { width: 100%; }
       .ask .frame { aspect-ratio: 1 / 1.64; }
       .compare .frame { aspect-ratio: 1 / 1.1; }
-      .basis .frame { aspect-ratio: 1 / 1.5; --scroll: 1789; }
+      .basis .frame { aspect-ratio: 1 / 1.58; }
       .save .frame { aspect-ratio: 1 / 1.62; align-content: end; margin-bottom: 104px; mask-image: linear-gradient(transparent, black 15%); }
       .catalog { padding: 88px 0; background: white; }
       .pause { margin-top: 20px; background: var(--card); }
@@ -508,14 +516,22 @@
             <div><dt>국가데이터처 온라인 수집 가격</dt><dd>매일<small>약 <span class="number">11</span>일 전 가격</small></dd></div>
           </dl>
         </div>
-        <div class="frame" role="img" aria-label="분석 결과의 판단 근거: 10월 9일과 23일 조사, 전국 평균, 대형마트와 슈퍼마켓과 백화점, 매장 316곳, 중앙값 기준">
+        <div class="frame" role="img" aria-label="분석 결과: 내가 본 가격 개당 896원과 기준가 830원을 비교한 막대, 최근 3개월 가격 추이, 조사 매장 316곳 중 297곳이 이보다 싸게 판다는 요약">
           <div class="phone"><div class="glass">
-            <div class="talk"><img src="assets/screens/chat-verdict.webp" decoding="sync" alt=""></div>
             <div class="page">
-              <img class="scroll" src="assets/screens/result-long.webp" decoding="sync" alt="">
+              <div class="live scroll">
+                <img src="assets/screens/result-long.webp" decoding="sync" alt="">
+                <i class="bar"></i>
+                <div class="plot"><svg viewBox="0 0 642 132" aria-hidden="true">
+                  <defs><linearGradient id="trend" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#C0453A" stop-opacity=".25"/><stop offset="1" stop-color="#C0453A" stop-opacity="0"/></linearGradient></defs>
+                  <path d="M0 47h642" stroke="#5A7A84" stroke-opacity=".5" stroke-width="1.6" stroke-dasharray="8 6"/>
+                  <path d="M16 13 138 64 260 39 382 72 504 30 626 47V128H16Z" fill="url(#trend)"/>
+                  <path d="M16 13 138 64 260 39 382 72 504 30 626 47" fill="none" stroke="#C0453A" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle class="halo" cx="626" cy="47" r="14"/><circle cx="626" cy="47" r="7" fill="#C0453A"/><circle cx="626" cy="47" r="3" fill="white"/>
+                </svg></div>
+              </div>
               <div class="head"><img src="assets/screens/result-long.webp" decoding="sync" alt=""></div>
             </div>
-            <img class="status" src="assets/screens/chat-empty.webp" decoding="sync" alt="">
             <i class="island"></i>
           </div></div>
         </div>
@@ -613,7 +629,7 @@
 
     // cue가 화면 아래에서 rise(%)만큼 올라오면 앱 화면이 움직인다. 구매 기록은 누를 버튼이 보여야 시작한다.
     function playPhones() {
-      for (const [cue, rise] of [['.compare .phone', 38], ['.basis .phone', 45], ['.save .touch', 5]]) {
+      for (const [cue, rise] of [['.compare .phone', 38], ['.basis .plot', 20], ['.save .touch', 5]]) {
         const target = document.querySelector(cue);
         const scene = target.closest('.scene');
         if (scene.getBoundingClientRect().top < innerHeight) continue;
