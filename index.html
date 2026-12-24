@@ -130,7 +130,7 @@
     .answer img { width: 3.6em; margin-left: -8px; }
     .answer strong { color: var(--expensive); }
     .story { --gutter: max(4%, 50% - 555px); position: relative; }
-    .scene { display: grid; grid-template-columns: 1fr 1fr; align-items: center; min-height: clamp(680px, 100svh, 940px); padding-inline: var(--gutter); }
+    .scene { display: grid; grid-template-columns: 1fr 1fr; align-items: center; min-height: clamp(680px, 100svh, 940px); padding: clamp(110px, 15svh, 170px) var(--gutter); }
     .compare { background: var(--expensive-bg); }
     .save { background: var(--wash); }
     .copy { grid-column: 2; grid-row: 1; padding-left: clamp(16px, 3vw, 54px); }
@@ -139,7 +139,7 @@
     .compare .copy > p, .save .copy > p { color: var(--ink); }
     .copy strong { color: var(--ink); font-weight: 710; }
     .frame { grid-column: 1; grid-row: 1; display: grid; place-items: center; }
-    .phone { position: relative; width: min(417px, 45svh, 92%); aspect-ratio: 834 / 1756; background: #15191B; border-radius: 15.5% / 7.36%; }
+    .phone { position: relative; width: min(400px, 42svh, 92%); aspect-ratio: 834 / 1756; background: #15191B; border-radius: 15.5% / 7.36%; }
     .glass { position: absolute; inset: calc(24 / 1756 * 100%) calc(24 / 834 * 100%); container-type: size; overflow: clip; background: white; border-radius: 13.4% / 6.18%; }
     .glass img { position: absolute; top: 0; left: 0; width: 100%; height: auto; }
     .glass .cased { top: calc(-24 / 786 * 100cqw); left: calc(-24 / 786 * 100cqw); width: calc(834 / 786 * 100cqw); max-width: none; }
@@ -206,7 +206,15 @@
     .online { line-height: 1.5; font-size: clamp(18px, 1.55vw, 23px); font-weight: 570; }
     .online strong { font-weight: 760; }
     .online small { display: block; margin-top: 8px; font-size: .85em; }
-    .scale { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-top: 30px; text-align: center; }
+    /* 한 칸이 10%p라서 +8%는 가운데에서 0.8칸 오른쪽이다. */
+    .gauge { position: relative; margin-top: 28px; padding-top: 50px; }
+    .marker { position: absolute; top: 0; left: calc(50% + var(--gap, 8) * 10% / 3); padding: 6px 14px; border-radius: 99px; background: var(--expensive); color: white; font-size: 16px; font-weight: 700; white-space: nowrap; transform: translateX(-50%); }
+    .marker::after { content: ''; position: absolute; top: calc(100% - 1px); left: 50%; border: 7px solid transparent; border-top-color: var(--expensive); border-bottom: 0; transform: translateX(-50%); }
+    .gauge.near .marker { background: var(--teal); }
+    .gauge.near .marker::after { border-top-color: var(--teal); }
+    .scale { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; text-align: center; clip-path: inset(0 round 14px); }
+    .gauge.resting .scale { clip-path: inset(0 33.6% round 14px); }
+    .source.resting div { opacity: 0; transform: translateY(18px); }
     .scale div { padding: 14px 0; }
     .scale div:first-child { border-radius: 14px 0 0 14px; }
     .scale div:last-child { border-radius: 0 14px 14px 0; }
@@ -275,6 +283,13 @@
       .save .shade, .save .sheet { transition-delay: .55s; }
       .save.seen .touch { animation: press .55s ease-out .1s; }
       .scene.waiting .glass * { transition: none; }
+      .gauge:not(.resting) .scale { transition: clip-path .75s var(--glide) .15s; }
+      .marker { transition: background-color .3s; }
+      .marker::after { transition: border-color .3s; }
+      .gauge.judged .expensive dt { animation: stamp .45s var(--ease); }
+      .source:not(.resting) div { transition: opacity .4s var(--late, 0s), transform .6s var(--ease) var(--late, 0s); }
+      .source div:nth-child(2) { --late: .14s; }
+      .source div:nth-child(3) { --late: .28s; }
       .method > span, .ask h2 { animation: swap .3s var(--ease); }
       .compare { transition: background-color .45s; }
       .verdict, .comparison dd { transition: color .3s; }
@@ -300,7 +315,7 @@
       .question, .answer { display: none; }
     }
     @media (max-width: 899px), (max-height: 679px) {
-      .scene { min-height: 0; padding-block: 70px; }
+      .scene { min-height: 0; padding-block: 104px; }
       .phone { width: min(310px, 86%); }
     }
     @media (max-width: 899px) {
@@ -326,7 +341,7 @@
       .stores button { flex: 1; gap: 6px; min-width: 0; min-height: 54px; padding: 0 clamp(12px, 4.2vw, 20px); font-size: clamp(15px, 4.15vw, 17px); }
       .store-icon { width: 20px; height: 20px; }
       .hero-product { --width: min(82vw, 365px); height: calc(var(--width) * 1.145); margin-top: 48px; }
-      .scene { display: flex; align-items: center; flex-direction: column; padding: 64px 0 0; gap: 32px; }
+      .scene { display: flex; align-items: center; flex-direction: column; padding: 104px 0 0; gap: 40px; }
       .copy { padding: 0; width: min(87%, 420px); }
       .copy h2, .catalog h2, .download h2 { font-size: clamp(34px, 9.5vw, 46px); }
       .copy > p { font-size: 18px; margin-top: 18px; }
@@ -343,15 +358,15 @@
       .record { display: none; }
       .source { font-size: 15px; }
       .source small { font-size: 14px; }
-      .scale { margin-top: 24px; }
+      .gauge { margin-top: 24px; }
       .scale dd { font-size: clamp(12px, 3.65vw, 15px); }
       .frame { position: relative; width: min(79vw, 328px); min-height: 0; overflow: clip; align-items: start; }
       .phone { width: 100%; }
       .ask .frame { aspect-ratio: 1 / 1.64; }
       .compare .frame { aspect-ratio: 1 / 1.1; }
       .basis .frame { aspect-ratio: 1 / 1.5; --scroll: 1789; }
-      .save .frame { aspect-ratio: 1 / 1.62; align-content: end; margin-bottom: 60px; mask-image: linear-gradient(transparent, black 15%); }
-      .catalog { padding: 60px 0; background: white; }
+      .save .frame { aspect-ratio: 1 / 1.62; align-content: end; margin-bottom: 104px; mask-image: linear-gradient(transparent, black 15%); }
+      .catalog { padding: 88px 0; background: white; }
       .pause { margin-top: 20px; background: var(--card); }
       .shelf { width: 115%; margin-left: -7.5%; }
       .shelf + .shelf { width: 99%; margin: 20px auto 0; }
@@ -479,11 +494,14 @@
         <div class="copy">
           <h2>개당 <span class="number">830</span>원,<br>어떻게 정했을까요?</h2>
           <p>한국소비자원이 <span class="number">10</span>월 <span class="number">9</span>일~<span class="number">23</span>일에 전국 <strong><span class="number">316</span>곳</strong>에서 조사한 신라면 가격의 중앙값이에요. <span class="number">5</span>개입에 <strong><span class="number">4,150</span>원</strong>이에요.</p>
-          <dl class="scale" aria-label="기준가와의 차이에 따른 판정">
-            <div class="cheap"><dt>저렴한 편</dt><dd><span class="number">−5%</span> 미만</dd></div>
-            <div class="normal"><dt>보통</dt><dd><span class="number">±5%</span> 이내</dd></div>
-            <div class="expensive"><dt>비싼 편</dt><dd><span class="number">+5%</span> 초과</dd></div>
-          </dl>
+          <div class="gauge">
+            <p class="marker">신라면 <span class="number">+8%</span></p>
+            <dl class="scale" aria-label="기준가와의 차이에 따른 판정">
+              <div class="cheap"><dt>저렴한 편</dt><dd><span class="number">−5%</span> 미만</dd></div>
+              <div class="normal"><dt>보통</dt><dd><span class="number">±5%</span> 이내</dd></div>
+              <div class="expensive"><dt>비싼 편</dt><dd><span class="number">+5%</span> 초과</dd></div>
+            </dl>
+          </div>
           <dl class="source" aria-label="가격 출처와 갱신 주기">
             <div><dt>한국소비자원 참가격</dt><dd><span class="number">2</span>주마다</dd></div>
             <div><dt>한국농수산식품유통공사 KAMIS</dt><dd>평일마다</dd></div>
@@ -629,6 +647,16 @@
       }).observe(catalog);
     }
 
+    function climb({duration, delay}, onProgress, onDone) {
+      const start = performance.now() + delay;
+      requestAnimationFrame(function step(now) {
+        const progress = Math.min(1, Math.max(0, (now - start) / duration));
+        onProgress(1 - (1 - progress) ** 2);
+        if (progress < 1) requestAnimationFrame(step);
+        else onDone();
+      });
+    }
+
     // 기준가 830원에서 896원으로 오르다가, +5%를 넘는 순간 판정 색이 바뀐다.
     function climbToVerdict() {
       const compare = document.querySelector('.compare');
@@ -644,21 +672,39 @@
         if (compare.getBoundingClientRect().top < innerHeight) return;
         show(basePrice);
         whenSeen(comparison, {rootMargin: '0px 0px -18% 0px', threshold: .5}, () => {
-          const duration = 1300, start = performance.now() + 250;
-          requestAnimationFrame(function step(now) {
-            const progress = Math.min(1, Math.max(0, (now - start) / duration));
-            show(basePrice + (seenPrice - basePrice) * (1 - (1 - progress) ** 2));
-            if (progress < 1) requestAnimationFrame(step);
-            else compare.classList.add('judged');
-          });
+          climb({duration: 1300, delay: 250},
+            progress => show(basePrice + (seenPrice - basePrice) * progress),
+            () => compare.classList.add('judged'));
         });
       });
+    }
+
+    function openGauge() {
+      const gauge = document.querySelector('.gauge');
+      const source = document.querySelector('.source');
+      const gapText = gauge.querySelector('.marker .number');
+      const seenGap = 8;
+      if (gauge.getBoundingClientRect().top < innerHeight) return;
+      const show = gap => {
+        gapText.textContent = `${gap >= .5 ? '+' : ''}${Math.round(gap)}%`;
+        gauge.style.setProperty('--gap', gap);
+        gauge.classList.toggle('near', gap <= 5);
+      };
+      show(0);
+      gauge.classList.add('resting');
+      source.classList.add('resting');
+      whenSeen(gauge, {rootMargin: '0px 0px -22% 0px', threshold: .5}, () => {
+        gauge.classList.remove('resting');
+        climb({duration: 1200, delay: 800}, progress => show(seenGap * progress), () => gauge.classList.add('judged'));
+      });
+      whenSeen(source, {rootMargin: '0px 0px -14% 0px'}, () => source.classList.remove('resting'));
     }
 
     if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
       moveShelves();
       playPhones();
       climbToVerdict();
+      openGauge();
       const mascot = document.querySelector('.download > img');
       whenSeen(mascot, {threshold: 1}, () => mascot.classList.add('greet'));
     }
