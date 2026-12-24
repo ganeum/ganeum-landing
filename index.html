@@ -32,6 +32,7 @@
       --cheap-bg: #EDFAF4;
       --page: min(1120px, 88%);
       --ease: cubic-bezier(.16, 1, .3, 1);
+      --glide: cubic-bezier(.32, .72, 0, 1);
       color: var(--ink);
       background: white;
       font-family: 'Pretendard Variable', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
@@ -157,6 +158,45 @@
       object-position: top;
       border-radius: 13.4% 13.4% 0 0 / 13.1% 13.1% 0 0;
     }
+    .stage { display: none; }
+    .phone { position: relative; aspect-ratio: 834 / 1756; background: #15191B; border-radius: 15.5% / 7.36%; }
+    .glass { position: absolute; inset: calc(24 / 1756 * 100%) calc(24 / 834 * 100%); container-type: size; overflow: clip; background: white; border-radius: 13.4% / 6.18%; }
+    .glass img { position: absolute; top: 0; left: 0; width: 100%; height: auto; }
+    .glass .cased { top: calc(-24 / 786 * 100cqw); left: calc(-24 / 786 * 100cqw); width: calc(834 / 786 * 100cqw); max-width: none; }
+    .talk, .page, .shade, .blank, .turns { position: absolute; inset: 0; }
+    .talk { background: white; }
+    /* 대화 머리(위 225px)와 입력창(아래 1521px부터)은 남기고 본문만 비운다. */
+    .blank { top: calc(226 / 786 * 100cqw); bottom: auto; height: calc(1294 / 786 * 100cqw); background: white; opacity: 0; }
+    .turns img { opacity: 0; transform: translateY(5cqw); }
+    .turns img:nth-child(1) { --wait: .12s; }
+    .turns img:nth-child(2) { --wait: .5s; }
+    .turns img:nth-child(3) { --wait: .85s; }
+    .tag-turns img:nth-child(1) { clip-path: inset(13.4% 0 70.1%); }
+    .tag-turns img:nth-child(2) { clip-path: inset(30% 0 58.7%); }
+    .tag-turns img:nth-child(3) { clip-path: inset(41.3% 0 40.7%); }
+    .verdict-turns img:nth-child(1) { clip-path: inset(14% 0 79.6%); }
+    .verdict-turns img:nth-child(2) { clip-path: inset(20.4% 0 52.4%); }
+    .verdict-turns img:nth-child(3) { clip-path: inset(83.9% 0 10.9%); }
+    .page { overflow: clip; background: white; border-bottom-left-radius: 14cqw; transform: translateX(112%); box-shadow: -2cqw 0 8cqw rgb(26 61 72 / .14); }
+    .status { clip-path: inset(0 0 93.4%); }
+    .shade { background: rgb(26 61 72 / .5); opacity: 0; }
+    .sheet { position: absolute; inset: calc(var(--top) / 786 * 100cqw) 0 0; overflow: clip; background: white; border-radius: 6.4cqw 6.4cqw 0 0; transform: translateY(101%); }
+    .glass .sheet .cased { top: calc((var(--top) + 24) / -786 * 100cqw); }
+    .input-sheet { --top: 150; }
+    .purchase-sheet { --top: 622; }
+    .island { position: absolute; top: calc(24 / 786 * 100cqw); left: calc(270 / 786 * 100cqw); width: calc(246 / 786 * 100cqw); height: calc(74 / 786 * 100cqw); border-radius: 99px; background: black; }
+    .story:not([data-scene]):has(#photo:checked) :is(.blank, .tag-turns img),
+    .story[data-scene="ask"]:has(#photo:checked) :is(.blank, .tag-turns img),
+    .story[data-scene]:not([data-scene="ask"]) .stage :is(.blank, .verdict-turns img) { opacity: 1; transform: none; }
+    .story:not([data-scene]):has(#manual:checked) .shade,
+    .story[data-scene="ask"]:has(#manual:checked) .shade,
+    .story[data-scene="save"] .stage .shade { opacity: 1; }
+    .story:not([data-scene]):has(#manual:checked) .input-sheet,
+    .story[data-scene="ask"]:has(#manual:checked) .input-sheet,
+    .story[data-scene="save"] .purchase-sheet,
+    .story:is([data-scene="basis"], [data-scene="save"]) .page { transform: none; }
+    .story:is([data-scene="basis"], [data-scene="save"]) .stage .talk { transform: translateX(-26%); }
+    .spoken { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
     .methods { margin-top: 36px; max-width: 440px; }
     .method { display: grid; grid-template-columns: 25px 1fr 22px; align-items: center; gap: 12px 14px; padding: 17px 0; border-bottom: 1px solid var(--line); font-size: 21px; font-weight: 680; cursor: pointer; }
     .method:has(:checked) { color: var(--teal); }
@@ -233,9 +273,9 @@
     .notes p + p { margin-top: 6px; }
     .notes a { display: inline-flex; align-items: center; min-height: 44px; }
     @media (min-width: 900px) and (min-height: 680px) {
-      .scene.current .frame { position: absolute; inset: 0 50% 0 var(--gutter); z-index: 1; }
-      .scene.current .pin { position: sticky; top: max(0px, 50svh - 470px); height: min(100svh, 940px); }
-      .scene.current + .scene .frame, .scene:has(+ .current) .frame { visibility: hidden; }
+      .story[data-scene] .frame { opacity: 0; }
+      .story[data-scene] .stage { display: block; position: absolute; inset: 0 50% 0 var(--gutter); }
+      .stage .pin { position: sticky; top: max(0px, 50svh - 470px); height: min(100svh, 940px); }
     }
     @media (hover: hover) {
       nav a:hover, footer a:hover { text-decoration: underline; }
@@ -250,7 +290,12 @@
       .hero-screen { animation: rise .9s var(--ease) backwards; }
       .question { transform-origin: 100% 0; animation: say .5s var(--ease) .45s backwards; }
       .answer { transform-origin: 0 0; animation: say .5s var(--ease) 1.15s backwards; }
-      .ask .screen, .scene.current .screen { animation: swap .4s var(--ease); }
+      .talk, .page, .sheet { transition: transform .62s var(--glide); }
+      .shade { transition: opacity .45s; }
+      .blank, .turns img { transition: opacity .2s, transform .2s; }
+      .story:not([data-scene]):has(#photo:checked) .tag-turns img,
+      .story[data-scene="ask"]:has(#photo:checked) .tag-turns img,
+      .story[data-scene]:not([data-scene="ask"]) .verdict-turns img { transition: opacity .3s var(--wait), transform .6s var(--ease) var(--wait); }
       .method > span, .ask h2 { animation: swap .3s var(--ease); }
       .compare { transition: background-color .45s; }
       .verdict, .comparison dd { transition: color .3s; }
@@ -380,6 +425,20 @@
     </section>
 
     <div class="story" id="how">
+      <div class="stage" aria-hidden="true"><div class="pin"><div class="screen phone"><div class="glass">
+        <div class="talk">
+          <img src="assets/screens/chat-empty.webp" decoding="sync" alt="">
+          <i class="blank"></i>
+          <div class="turns tag-turns"><img src="assets/screens/chat-pricetag.webp" decoding="sync" alt=""><img src="assets/screens/chat-pricetag.webp" decoding="sync" alt=""><img src="assets/screens/chat-pricetag.webp" decoding="sync" alt=""></div>
+          <div class="turns verdict-turns"><img src="assets/screens/chat-verdict.webp" decoding="sync" alt=""><img src="assets/screens/chat-verdict.webp" decoding="sync" alt=""><img src="assets/screens/chat-verdict.webp" decoding="sync" alt=""></div>
+        </div>
+        <div class="page"><img class="cased" src="assets/screens/result-expensive.webp" decoding="sync" alt=""></div>
+        <img class="status" src="assets/screens/chat-empty.webp" decoding="sync" alt="">
+        <i class="shade"></i>
+        <div class="sheet input-sheet"><img class="cased" src="assets/screens/input.webp" decoding="sync" alt=""></div>
+        <div class="sheet purchase-sheet"><img class="cased" src="assets/screens/purchase.webp" decoding="sync" alt=""></div>
+        <i class="island"></i>
+      </div></div></div></div>
       <section class="scene ask">
         <div class="copy">
           <h2 class="speech">신라면 <span class="number">5</span>개입에<br><span class="number">4,480</span>원이라면?</h2>
@@ -409,9 +468,19 @@
         </div>
         <div class="frame">
           <div class="pin" id="preview" aria-live="polite">
-            <div class="screen chat speech"><img src="assets/screens/chat-empty.webp" decoding="sync" width="786" height="1704" alt="가느미에게 말하거나 글로 물어볼 수 있는 대화창"></div>
-            <div class="screen chat photo"><img src="assets/screens/chat-pricetag.webp" decoding="sync" width="786" height="1704" alt="가격표를 읽고 섬유유연제 본품인지 리필인지 묻는 가느미"></div>
-            <img class="screen manual" src="assets/screens/input.webp" decoding="sync" width="834" height="1756" alt="품목, 규격, 수량, 판매가격을 직접 입력하는 화면">
+            <p class="spoken speech">가느미에게 말하거나 글로 물어볼 수 있는 대화창</p>
+            <p class="spoken photo">가격표를 읽고 섬유유연제 본품인지 리필인지 묻는 가느미</p>
+            <p class="spoken manual">품목, 규격, 수량, 판매가격을 직접 입력하는 화면</p>
+            <div class="screen phone" aria-hidden="true"><div class="glass">
+              <div class="talk">
+                <img src="assets/screens/chat-empty.webp" decoding="sync" alt="">
+                <i class="blank"></i>
+                <div class="turns tag-turns"><img src="assets/screens/chat-pricetag.webp" decoding="sync" alt=""><img src="assets/screens/chat-pricetag.webp" decoding="sync" alt=""><img src="assets/screens/chat-pricetag.webp" decoding="sync" alt=""></div>
+              </div>
+              <i class="shade"></i>
+              <div class="sheet input-sheet"><img class="cased" src="assets/screens/input.webp" decoding="sync" alt=""></div>
+              <i class="island"></i>
+            </div></div>
           </div>
         </div>
       </section>
@@ -524,19 +593,17 @@
         toastTimer = setTimeout(() => { toast.textContent = ''; }, 4000);
       });
     }
-    const scenes = Array.from(document.querySelectorAll('.scene'));
+    const story = document.querySelector('.story');
+    const scenes = Array.from(story.querySelectorAll('.scene'));
     const desktop = matchMedia('(min-width: 900px) and (min-height: 680px)');
-    let current;
     function syncScreens() {
       const center = innerHeight / 2;
       const next = scenes.find(scene => {
         const {top, bottom} = scene.getBoundingClientRect();
         return top <= center && bottom > center;
       });
-      if (current === next) return;
-      current?.classList.remove('current');
-      next?.classList.add('current');
-      current = next;
+      if (next) story.dataset.scene = next.classList[1];
+      else story.dataset.scene ??= 'ask';
     }
     function updateMode() {
       if (desktop.matches) {
@@ -546,8 +613,7 @@
       } else {
         removeEventListener('scroll', syncScreens);
         removeEventListener('resize', syncScreens);
-        current?.classList.remove('current');
-        current = undefined;
+        delete story.dataset.scene;
       }
     }
     desktop.addEventListener('change', updateMode);
