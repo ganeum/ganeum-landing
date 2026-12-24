@@ -138,29 +138,8 @@
     .copy > p { max-width: 22em; margin-top: 24px; font-size: clamp(19px, 1.55vw, 23px); font-weight: 520; line-height: 1.55; color: var(--muted); }
     .compare .copy > p, .save .copy > p { color: var(--ink); }
     .copy strong { color: var(--ink); font-weight: 710; }
-    .frame { grid-column: 1; grid-row: 1; }
-    .pin { display: grid; place-items: center; }
-    .screen { width: min(417px, 45svh, 92%); height: auto; }
-    .chat { display: grid; place-items: center; aspect-ratio: 834 / 1756; background: #15191B; border-radius: 15.5% / 7.36%; }
-    .chat img { width: calc(786 / 834 * 100%); height: auto; border-radius: 13.4% / 6.18%; }
-    .compare .chat {
-      width: min(96%, 520px);
-      aspect-ratio: 1 / 1.12;
-      border-radius: 15.5% 15.5% 0 0 / 13.84% 13.84% 0 0;
-      display: block;
-      overflow: clip;
-      background: linear-gradient(white 0 0) center bottom / calc(786 / 834 * 100%) 20% no-repeat, #15191B;
-      mask-image: linear-gradient(black 88%, transparent);
-    }
-    .compare .chat img {
-      margin: calc(26 / 834 * 100%) auto 0;
-      aspect-ratio: 786 / 804;
-      object-fit: cover;
-      object-position: top;
-      border-radius: 13.4% 13.4% 0 0 / 13.1% 13.1% 0 0;
-    }
-    .stage { display: none; }
-    .phone { position: relative; aspect-ratio: 834 / 1756; background: #15191B; border-radius: 15.5% / 7.36%; }
+    .frame { grid-column: 1; grid-row: 1; display: grid; place-items: center; }
+    .phone { position: relative; width: min(417px, 45svh, 92%); aspect-ratio: 834 / 1756; background: #15191B; border-radius: 15.5% / 7.36%; }
     .glass { position: absolute; inset: calc(24 / 1756 * 100%) calc(24 / 834 * 100%); container-type: size; overflow: clip; background: white; border-radius: 13.4% / 6.18%; }
     .glass img { position: absolute; top: 0; left: 0; width: 100%; height: auto; }
     .glass .cased { top: calc(-24 / 786 * 100cqw); left: calc(-24 / 786 * 100cqw); width: calc(834 / 786 * 100cqw); max-width: none; }
@@ -172,13 +151,15 @@
     .turns img:nth-child(1) { --wait: .12s; }
     .turns img:nth-child(2) { --wait: .5s; }
     .turns img:nth-child(3) { --wait: .85s; }
-    .tag-turns img:nth-child(1) { clip-path: inset(13.4% 0 70.1%); }
-    .tag-turns img:nth-child(2) { clip-path: inset(30% 0 58.7%); }
-    .tag-turns img:nth-child(3) { clip-path: inset(41.3% 0 40.7%); }
-    .verdict-turns img:nth-child(1) { clip-path: inset(14% 0 79.6%); }
-    .verdict-turns img:nth-child(2) { clip-path: inset(20.4% 0 52.4%); }
-    .verdict-turns img:nth-child(3) { clip-path: inset(83.9% 0 10.9%); }
-    .page { overflow: clip; background: white; border-bottom-left-radius: 14cqw; transform: translateX(112%); box-shadow: -2cqw 0 8cqw rgb(26 61 72 / .14); }
+    .ask .turns img:nth-child(1) { clip-path: inset(13.4% 0 60.6%); }
+    .ask .turns img:nth-child(2) { clip-path: inset(39.7% 0 54.7%); }
+    .ask .turns img:nth-child(3) { clip-path: inset(45.3% 0 22.4%); }
+    .compare .turns img:nth-child(1) { clip-path: inset(14% 0 79.6%); }
+    .compare .turns img:nth-child(2) { clip-path: inset(20.4% 0 52.4%); }
+    .compare .turns img:nth-child(3) { clip-path: inset(83.9% 0 10.9%); }
+    .page { overflow: clip; background: white; border-bottom-left-radius: 14cqw; box-shadow: -2cqw 0 8cqw rgb(26 61 72 / .14); }
+    .page .scroll { transform: translateY(calc(var(--scroll, 1256) / -786 * 100cqw)); }
+    .page .head { position: absolute; inset: 0 0 auto; height: calc(224 / 786 * 100cqw); overflow: clip; }
     .status { clip-path: inset(0 0 93.4%); }
     .shade { background: rgb(26 61 72 / .5); opacity: 0; }
     .sheet { position: absolute; inset: calc(var(--top) / 786 * 100cqw) 0 0; overflow: clip; background: white; border-radius: 6.4cqw 6.4cqw 0 0; transform: translateY(101%); }
@@ -186,17 +167,15 @@
     .input-sheet { --top: 150; }
     .purchase-sheet { --top: 622; }
     .island { position: absolute; top: calc(24 / 786 * 100cqw); left: calc(270 / 786 * 100cqw); width: calc(246 / 786 * 100cqw); height: calc(74 / 786 * 100cqw); border-radius: 99px; background: black; }
-    .story:not([data-scene]):has(#photo:checked) :is(.blank, .tag-turns img),
-    .story[data-scene="ask"]:has(#photo:checked) :is(.blank, .tag-turns img),
-    .story[data-scene]:not([data-scene="ask"]) .stage :is(.blank, .verdict-turns img) { opacity: 1; transform: none; }
-    .story:not([data-scene]):has(#manual:checked) .shade,
-    .story[data-scene="ask"]:has(#manual:checked) .shade,
-    .story[data-scene="save"] .stage .shade { opacity: 1; }
-    .story:not([data-scene]):has(#manual:checked) .input-sheet,
-    .story[data-scene="ask"]:has(#manual:checked) .input-sheet,
-    .story[data-scene="save"] .purchase-sheet,
-    .story:is([data-scene="basis"], [data-scene="save"]) .page { transform: none; }
-    .story:is([data-scene="basis"], [data-scene="save"]) .stage .talk { transform: translateX(-26%); }
+    .touch { position: absolute; top: calc(1550 / 786 * 100cqw); left: calc(341 / 786 * 100cqw); width: calc(104 / 786 * 100cqw); aspect-ratio: 1; border-radius: 50%; background: rgb(255 255 255 / .55); opacity: 0; }
+    /* waiting은 아직 화면에 들어오지 않은 장면이다. 스크립트가 없으면 움직임이 끝난 모습으로 보인다. */
+    .ask:has(#photo:checked) :is(.blank, .turns img),
+    .compare:not(.waiting) :is(.blank, .turns img) { opacity: 1; transform: none; }
+    .ask:has(#manual:checked) .shade, .save:not(.waiting) .shade { opacity: 1; }
+    .ask:has(#manual:checked) .sheet, .save:not(.waiting) .sheet { transform: none; }
+    .basis:not(.waiting) .talk { transform: translateX(-26%); }
+    .basis.waiting .page { transform: translateX(112%); }
+    .basis.waiting .scroll { transform: none; }
     .spoken { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
     .methods { margin-top: 36px; max-width: 440px; }
     .method { display: grid; grid-template-columns: 25px 1fr 22px; align-items: center; gap: 12px 14px; padding: 17px 0; border-bottom: 1px solid var(--line); font-size: 21px; font-weight: 680; cursor: pointer; }
@@ -205,6 +184,7 @@
     .method input { accent-color: var(--teal); width: 20px; height: 20px; margin: 0; cursor: pointer; }
     .method > span { grid-column: 2 / -1; color: var(--muted); font-size: 18px; font-weight: 500; }
     .method input:not(:checked) + span { display: none; }
+    .ask:has(#photo:checked) .plain,
     .ask:has(#photo:checked, #manual:checked) .speech,
     .ask:not(:has(#photo:checked)) .photo,
     .ask:not(:has(#manual:checked)) .manual { display: none; }
@@ -267,17 +247,11 @@
     .download p { color: var(--wash); }
     .download .stores button { background: white; color: var(--ink); }
     .download :focus-visible { outline-color: var(--gold); }
-    footer { display: flex; gap: 48px; align-items: flex-start; margin: auto; width: var(--page); padding: 60px 0 72px; }
-    footer .brand { font-size: 23px; }
-    footer .brand img { width: 40px; }
-    .notes { color: #4E6C76; font-size: 15px; padding-top: 6px; }
-    .notes p + p { margin-top: 6px; }
-    .notes a { display: inline-flex; align-items: center; min-height: 44px; }
-    @media (min-width: 900px) and (min-height: 680px) {
-      .story[data-scene] .frame { opacity: 0; }
-      .story[data-scene] .stage { display: block; position: absolute; inset: 0 50% 0 var(--gutter); }
-      .stage .pin { position: sticky; top: max(0px, 50svh - 470px); height: min(100svh, 940px); }
-    }
+    footer { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: auto; width: var(--page); padding: 16px 0; }
+    footer .brand { font-size: 19px; }
+    footer .brand img { width: 32px; }
+    .notes { color: #4E6C76; font-size: 14px; }
+    .notes a { display: inline-block; padding: 12px 0; margin-left: 14px; }
     @media (hover: hover) {
       nav a:hover, footer a:hover { text-decoration: underline; }
       .stores button:hover, .download .stores button:hover { background: var(--teal); color: white; }
@@ -294,9 +268,13 @@
       .talk, .page, .sheet { transition: transform .62s var(--glide); }
       .shade { transition: opacity .45s; }
       .blank, .turns img { transition: opacity .2s, transform .2s; }
-      .story:not([data-scene]):has(#photo:checked) .tag-turns img,
-      .story[data-scene="ask"]:has(#photo:checked) .tag-turns img,
-      .story[data-scene]:not([data-scene="ask"]) .verdict-turns img { transition: opacity .3s var(--wait), transform .6s var(--ease) var(--wait); }
+      .ask:has(#photo:checked) .turns img,
+      .compare .turns img { transition: opacity .3s var(--wait), transform .6s var(--ease) var(--wait); }
+      .basis .talk, .basis .page { transition-delay: .3s; }
+      .basis .scroll { transition: transform 1.5s cubic-bezier(.5, 0, .2, 1) 1.4s; }
+      .save .shade, .save .sheet { transition-delay: .55s; }
+      .save.seen .touch { animation: press .55s ease-out .1s; }
+      .scene.waiting .glass * { transition: none; }
       .method > span, .ask h2 { animation: swap .3s var(--ease); }
       .compare { transition: background-color .45s; }
       .verdict, .comparison dd { transition: color .3s; }
@@ -311,6 +289,7 @@
     @keyframes say { from { opacity: 0; transform: scale(.82); } }
     @keyframes swap { from { opacity: .15; transform: translateY(10px); } }
     @keyframes stamp { from { transform: scale(1.14); } }
+    @keyframes press { from { opacity: 0; transform: scale(1.5); } 45% { opacity: 1; transform: none; } to { opacity: 0; transform: scale(.9); } }
     @keyframes drift { to { transform: translateX(calc(-100% / 3)); } }
     @keyframes nod { 25% { transform: rotate(-7deg); } 60% { transform: rotate(4deg); } }
     @media (max-width: 1200px) {
@@ -322,7 +301,7 @@
     }
     @media (max-width: 899px), (max-height: 679px) {
       .scene { min-height: 0; padding-block: 70px; }
-      .screen { width: min(310px, 86%); }
+      .phone { width: min(310px, 86%); }
     }
     @media (max-width: 899px) {
       .copy { padding-left: 10px; }
@@ -332,7 +311,6 @@
       .scale dd { font-size: 14px; }
       .method { font-size: 19px; }
       .comparison .number { font-size: 46px; }
-      footer { gap: 24px; }
     }
     @media (max-width: 719px) {
       nav { height: 70px; gap: 20px; font-size: 14px; }
@@ -367,14 +345,12 @@
       .source small { font-size: 14px; }
       .scale { margin-top: 24px; }
       .scale dd { font-size: clamp(12px, 3.65vw, 15px); }
-      .frame { position: relative; width: min(79vw, 328px); overflow: clip; }
-      .screen { width: 100%; }
-      .ask .frame { aspect-ratio: 1 / 1.34; min-height: 0; }
-      .compare .chat { width: 100%; aspect-ratio: 1; border-radius: 15.5% 15.5% 0 0; mask-image: none; }
-      .basis { padding-bottom: 64px; }
-      .basis .frame { display: none; }
-      .save .frame { aspect-ratio: 1 / 1.62; min-height: 0; margin-bottom: 60px; mask-image: linear-gradient(transparent, black 15%); }
-      .save .pin { position: absolute; inset: auto 0 0; }
+      .frame { position: relative; width: min(79vw, 328px); min-height: 0; overflow: clip; align-items: start; }
+      .phone { width: 100%; }
+      .ask .frame { aspect-ratio: 1 / 1.64; }
+      .compare .frame { aspect-ratio: 1 / 1.1; }
+      .basis .frame { aspect-ratio: 1 / 1.5; --scroll: 1789; }
+      .save .frame { aspect-ratio: 1 / 1.62; align-content: end; margin-bottom: 60px; mask-image: linear-gradient(transparent, black 15%); }
       .catalog { padding: 60px 0; background: white; }
       .pause { margin-top: 20px; background: var(--card); }
       .shelf { width: 115%; margin-left: -7.5%; }
@@ -392,8 +368,11 @@
       .rating .number { display: block; }
       .download { padding: 60px 0 72px; }
       .download > img { width: 138px; margin-bottom: 20px; }
-      footer { display: grid; gap: 16px; padding: 36px 0 44px; }
-      .notes { font-size: 14px; padding-top: 0; }
+      footer { padding: 14px 0; }
+      footer .brand { font-size: 17px; }
+      footer .brand img { width: 28px; }
+      .notes { font-size: 12px; text-align: right; }
+      .notes a { display: block; margin: 0; padding: 2px 0 8px; }
     }
   </style>
 </head>
@@ -426,26 +405,13 @@
     </section>
 
     <div class="story" id="how">
-      <div class="stage" aria-hidden="true"><div class="pin"><div class="screen phone"><div class="glass">
-        <div class="talk">
-          <img src="assets/screens/chat-empty.webp" decoding="sync" alt="">
-          <i class="blank"></i>
-          <div class="turns tag-turns"><img src="assets/screens/chat-pricetag.webp" decoding="sync" alt=""><img src="assets/screens/chat-pricetag.webp" decoding="sync" alt=""><img src="assets/screens/chat-pricetag.webp" decoding="sync" alt=""></div>
-          <div class="turns verdict-turns"><img src="assets/screens/chat-verdict.webp" decoding="sync" alt=""><img src="assets/screens/chat-verdict.webp" decoding="sync" alt=""><img src="assets/screens/chat-verdict.webp" decoding="sync" alt=""></div>
-        </div>
-        <div class="page"><img class="cased" src="assets/screens/result-expensive.webp" decoding="sync" alt=""></div>
-        <img class="status" src="assets/screens/chat-empty.webp" decoding="sync" alt="">
-        <i class="shade"></i>
-        <div class="sheet input-sheet"><img class="cased" src="assets/screens/input.webp" decoding="sync" alt=""></div>
-        <div class="sheet purchase-sheet"><img class="cased" src="assets/screens/purchase.webp" decoding="sync" alt=""></div>
-        <i class="island"></i>
-      </div></div></div></div>
       <section class="scene ask">
         <div class="copy">
           <h2 class="speech">신라면 <span class="number">5</span>개입에<br><span class="number">4,480</span>원이라면?</h2>
-          <h2 class="photo">가격표만 찍어도<br>글자를 읽어요</h2>
+          <h2 class="photo">영수증만 찍어도<br>한 번에 판정해요</h2>
           <h2 class="manual">가격표에 적힌 대로<br>직접 입력해요</h2>
-          <p>마트에서 가격표를 보고 망설여질 때,<br>가느미에게 물어봐요.</p>
+          <p class="plain">마트에서 가격표를 보고 망설여질 때,<br>가느미에게 물어봐요.</p>
+          <p class="photo">장을 보고 나서 영수증을 보내면,<br>비싸게 산 물건을 알려 줘요.</p>
           <div class="methods" role="radiogroup" aria-label="가늠에 물어보는 방법">
             <label class="method">
               <svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0m-7 7v4m-4 0h8"/></svg>
@@ -455,9 +421,9 @@
             </label>
             <label class="method">
               <svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h3l2-3h6l2 3h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/></svg>
-              가격표 찍기
-              <input type="radio" name="method" id="photo" aria-controls="preview" aria-label="가격표 찍기" aria-describedby="photo-note">
-              <span id="photo-note">휴대폰에서 글자를 읽고, 상품이 모호하면 되물어요. 사진은 서버로 보내지 않아요.</span>
+              사진 찍기
+              <input type="radio" name="method" id="photo" aria-controls="preview" aria-label="사진 찍기" aria-describedby="photo-note">
+              <span id="photo-note">영수증이나 가격표의 글자를 휴대폰에서 읽어요. 사진은 서버로 보내지 않아요.</span>
             </label>
             <label class="method">
               <svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 15 12-12a2 2 0 0 1 3 0l2 2a2 2 0 0 1 0 3L9 20l-6 1 1-6Zm10-10 5 5"/></svg>
@@ -467,22 +433,20 @@
             </label>
           </div>
         </div>
-        <div class="frame">
-          <div class="pin" id="preview" aria-live="polite">
-            <p class="spoken speech">가느미에게 말하거나 글로 물어볼 수 있는 대화창</p>
-            <p class="spoken photo">가격표를 읽고 섬유유연제 본품인지 리필인지 묻는 가느미</p>
-            <p class="spoken manual">품목, 규격, 수량, 판매가격을 직접 입력하는 화면</p>
-            <div class="screen phone" aria-hidden="true"><div class="glass">
-              <div class="talk">
-                <img src="assets/screens/chat-empty.webp" decoding="sync" alt="">
-                <i class="blank"></i>
-                <div class="turns tag-turns"><img src="assets/screens/chat-pricetag.webp" decoding="sync" alt=""><img src="assets/screens/chat-pricetag.webp" decoding="sync" alt=""><img src="assets/screens/chat-pricetag.webp" decoding="sync" alt=""></div>
-              </div>
-              <i class="shade"></i>
-              <div class="sheet input-sheet"><img class="cased" src="assets/screens/input.webp" decoding="sync" alt=""></div>
-              <i class="island"></i>
-            </div></div>
-          </div>
+        <div class="frame" id="preview" aria-live="polite">
+          <p class="spoken speech">가느미에게 말하거나 글로 물어볼 수 있는 대화창</p>
+          <p class="spoken photo">영수증 사진에서 배추, 신라면, 계란을 읽고 3개 중 1개를 비싸게 샀다고 알려 주는 가느미</p>
+          <p class="spoken manual">품목, 규격, 수량, 판매가격을 직접 입력하는 화면</p>
+          <div class="phone" aria-hidden="true"><div class="glass">
+            <div class="talk">
+              <img src="assets/screens/chat-empty.webp" decoding="sync" alt="">
+              <i class="blank"></i>
+              <div class="turns"><img src="assets/screens/chat-receipt.webp" decoding="sync" alt=""><img src="assets/screens/chat-receipt.webp" decoding="sync" alt=""><img src="assets/screens/chat-receipt.webp" decoding="sync" alt=""></div>
+            </div>
+            <i class="shade"></i>
+            <div class="sheet input-sheet"><img class="cased" src="assets/screens/input.webp" decoding="sync" alt=""></div>
+            <i class="island"></i>
+          </div></div>
         </div>
       </section>
 
@@ -499,7 +463,16 @@
             <small>기준가 대비 <span class="number">+3.0%</span> · <span class="number">11</span>월 <span class="number">7</span>일 수집한 판매글 <span class="number">28</span>개 기준</small>
           </div>
         </div>
-        <div class="frame"><div class="pin"><div class="screen chat"><img src="assets/screens/chat-verdict.webp" decoding="sync" width="786" height="1704" alt="가느미의 답변: 마트 기준가보다 8% 비싸요. 온라인 기준가는 개당 870원으로 차이가 3.0%라 보통이에요."></div></div></div>
+        <div class="frame" role="img" aria-label="가느미의 답변: 마트 기준가보다 8% 비싸요. 온라인 기준가는 개당 870원으로 차이가 3.0%라 보통이에요.">
+          <div class="phone"><div class="glass">
+            <div class="talk">
+              <img src="assets/screens/chat-empty.webp" decoding="sync" alt="">
+              <i class="blank"></i>
+              <div class="turns"><img src="assets/screens/chat-verdict.webp" decoding="sync" alt=""><img src="assets/screens/chat-verdict.webp" decoding="sync" alt=""><img src="assets/screens/chat-verdict.webp" decoding="sync" alt=""></div>
+            </div>
+            <i class="island"></i>
+          </div></div>
+        </div>
       </section>
 
       <section class="scene basis">
@@ -517,7 +490,17 @@
             <div><dt>국가데이터처 온라인 수집 가격</dt><dd>매일<small>약 <span class="number">11</span>일 전 가격</small></dd></div>
           </dl>
         </div>
-        <div class="frame"><div class="pin"><img class="screen" src="assets/screens/result-expensive.webp" width="834" height="1756" alt="분석 결과의 마트 기준가, 전국 316곳의 중앙값과 단위가격 비교"></div></div>
+        <div class="frame" role="img" aria-label="분석 결과의 판단 근거: 10월 9일과 23일 조사, 전국 평균, 대형마트와 슈퍼마켓과 백화점, 매장 316곳, 중앙값 기준">
+          <div class="phone"><div class="glass">
+            <div class="talk"><img src="assets/screens/chat-verdict.webp" decoding="sync" alt=""></div>
+            <div class="page">
+              <img class="scroll" src="assets/screens/result-long.webp" decoding="sync" alt="">
+              <div class="head"><img src="assets/screens/result-long.webp" decoding="sync" alt=""></div>
+            </div>
+            <img class="status" src="assets/screens/chat-empty.webp" decoding="sync" alt="">
+            <i class="island"></i>
+          </div></div>
+        </div>
       </section>
 
       <section class="scene save">
@@ -527,7 +510,18 @@
           <div class="record"><img src="assets/items/ramen.svg" alt=""><p>신라면 <span class="number">5</span>개입 <span class="number">4,480</span>원<br>기준가보다 약 <span class="number">330</span>원 비싸게 샀어요.</p></div>
           <p>산 가격을 기록하면 이번 달에 얼마나 아꼈는지 가늠이 알려 줘요.</p>
         </div>
-        <div class="frame"><div class="pin"><img class="screen" src="assets/screens/purchase.webp" width="834" height="1756" alt="이 가격에 샀어요 시트에서 신라면 5개입 결제 금액 4,480원과 구매일을 확인하고 기록하는 화면"></div></div>
+        <div class="frame" role="img" aria-label="이 가격에 샀어요 시트에서 신라면 5개입 결제 금액 4,480원과 구매일을 확인하고 기록하는 화면">
+          <div class="phone"><div class="glass">
+            <div class="page">
+              <img class="scroll" src="assets/screens/result-long.webp" decoding="sync" alt="">
+              <div class="head"><img src="assets/screens/result-long.webp" decoding="sync" alt=""></div>
+            </div>
+            <i class="touch"></i>
+            <i class="shade"></i>
+            <div class="sheet purchase-sheet"><img class="cased" src="assets/screens/purchase.webp" decoding="sync" alt=""></div>
+            <i class="island"></i>
+          </div></div>
+        </div>
       </section>
     </div>
 
@@ -577,11 +571,7 @@
   </main>
   <footer>
     <span class="brand"><img src="assets/mascot/happy-white.svg" alt="">가늠</span>
-    <div class="notes">
-      <p>데이터 출처: 한국소비자원 참가격, 한국농수산식품유통공사 KAMIS, 국가데이터처 온라인 수집 가격</p>
-      <p>화면 속 가격은 예시예요.</p>
-      <a href="https://toss.im/tossface/copyright">품목 이모지: 토스페이스 © Viva Republica</a>
-    </div>
+    <p class="notes">화면 속 가격은 예시예요.<a href="https://toss.im/tossface/copyright">품목 이모지: 토스페이스 © Viva Republica</a></p>
   </footer>
   <p class="toast" role="status"></p>
   <script>
@@ -594,32 +584,6 @@
         toastTimer = setTimeout(() => { toast.textContent = ''; }, 4000);
       });
     }
-    const story = document.querySelector('.story');
-    const scenes = Array.from(story.querySelectorAll('.scene'));
-    const desktop = matchMedia('(min-width: 900px) and (min-height: 680px)');
-    function syncScreens() {
-      const center = innerHeight / 2;
-      const next = scenes.find(scene => {
-        const {top, bottom} = scene.getBoundingClientRect();
-        return top <= center && bottom > center;
-      });
-      if (next) story.dataset.scene = next.classList[1];
-      else story.dataset.scene ??= 'ask';
-    }
-    function updateMode() {
-      if (desktop.matches) {
-        syncScreens();
-        addEventListener('scroll', syncScreens, {passive: true});
-        addEventListener('resize', syncScreens);
-      } else {
-        removeEventListener('scroll', syncScreens);
-        removeEventListener('resize', syncScreens);
-        delete story.dataset.scene;
-      }
-    }
-    desktop.addEventListener('change', updateMode);
-    updateMode();
-
     function whenSeen(element, options, onSeen) {
       const observer = new IntersectionObserver(entries => {
         if (!entries.some(entry => entry.isIntersecting)) return;
@@ -627,6 +591,17 @@
         onSeen();
       }, options);
       observer.observe(element);
+    }
+
+    // cue가 화면 아래에서 rise(%)만큼 올라오면 앱 화면이 움직인다. 구매 기록은 누를 버튼이 보여야 시작한다.
+    function playPhones() {
+      for (const [cue, rise] of [['.compare .phone', 38], ['.basis .phone', 45], ['.save .touch', 5]]) {
+        const target = document.querySelector(cue);
+        const scene = target.closest('.scene');
+        if (scene.getBoundingClientRect().top < innerHeight) continue;
+        scene.classList.add('waiting');
+        whenSeen(target, {rootMargin: `0px 0px -${rise}% 0px`}, () => scene.classList.replace('waiting', 'seen'));
+      }
     }
 
     function moveShelves() {
@@ -682,6 +657,7 @@
 
     if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
       moveShelves();
+      playPhones();
       climbToVerdict();
       const mascot = document.querySelector('.download > img');
       whenSeen(mascot, {threshold: 1}, () => mascot.classList.add('greet'));
