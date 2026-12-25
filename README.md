@@ -11,4 +11,4 @@
 ## 출처
 
 - 품목 이모지: 토스페이스 © Viva Republica ([저작권 안내](https://toss.im/tossface/copyright), [라이선스 전문](assets/items/TOSSFACE-LICENSE.txt))
-- 글꼴: [Pretendard](https://github.com/orioncactus/pretendard), [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono) (SIL OFL 1.1)
+- 글꼴: [원티드 산스](https://github.com/wanteddev/wanted-sans), [G마켓 산스](https://corp.gmarket.com/fonts/) (SIL OFL 1.1)

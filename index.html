@@ -17,8 +17,8 @@
   <link rel="icon" type="image/png" sizes="96x96" href="assets/favicon.png">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="apple-touch-icon" href="assets/icon.png">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fonts-archive/GmarketSans@6e540c26aa0aef8a3316eff984d614647cd7340f/subsets/GmarketSans-dynamic-subset.min.css">
   <style>
     :root {
       --ink: #1A3D48;
@@ -37,7 +37,7 @@
       --glide: cubic-bezier(.32, .72, 0, 1);
       color: var(--ink);
       background: var(--wash);
-      font-family: 'Pretendard Variable', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+      font-family: 'Wanted Sans Variable', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
       word-break: keep-all;
       letter-spacing: -.025em;
       line-height: 1.5;
@@ -52,9 +52,9 @@
     ::selection { background: var(--gold); color: var(--ink); }
     a { text-decoration: none; color: inherit; text-underline-offset: .22em; }
     :focus-visible { outline: 3px solid var(--teal); outline-offset: 5px; }
-    .number { font-family: 'JetBrains Mono', monospace; letter-spacing: -.04em; }
+    h1, h2, .brand, .comparison .number { font-family: 'Gmarket Sans', 'Wanted Sans Variable', sans-serif; font-weight: 700; }
     .symbol { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
-    .brand { display: inline-flex; gap: 5px; align-items: center; font-weight: 830; font-size: 28px; letter-spacing: -.04em; }
+    .brand { display: inline-flex; gap: 5px; align-items: center; font-size: 28px; letter-spacing: -.04em; }
     .brand img { width: 49px; }
     main { background: white; }
     .hero { background: var(--wash); }
@@ -62,7 +62,7 @@
     nav .brand { margin-right: auto; }
     nav a { display: flex; align-items: center; min-height: 44px; font-weight: 650; }
     .hero { text-align: center; padding-top: clamp(48px, 7svh, 92px); overflow: clip; }
-    h1, h2 { font-weight: 790; line-height: 1.2; letter-spacing: -.04em; text-wrap: balance; }
+    h1, h2 { line-height: 1.2; letter-spacing: -.04em; text-wrap: balance; }
     h1 { font-size: clamp(60px, 6.25vw, 94px); }
     em { font-style: normal; color: var(--teal); }
     .hero > p, .catalog p, .download p { font-size: clamp(20px, 1.7vw, 25px); font-weight: 530; margin-top: 18px; }
@@ -162,13 +162,13 @@
     .page { background: white; }
     .page .scroll { transform: translateY(calc(var(--scroll, 1256) / -786 * 100cqw)); }
     .page .head { position: absolute; inset: 0 0 auto; height: calc(224 / 786 * 100cqw); overflow: clip; }
-    /* 캡처(너비 786px)에서 막대는 (72, 1208), 추이 그래프는 (72, 1484)에 있다. 같은 자리에 움직이는 것을 덮는다. */
+    /* 캡처(너비 786px)에서 막대는 (72, 1204), 추이 그래프는 (72, 1480)에 있다. 같은 자리에 움직이는 것을 덮는다. */
     .live { position: absolute; inset: 0; --scroll: 725; }
     .bar, .plot { position: absolute; left: calc(72 / 786 * 100cqw); width: calc(642 / 786 * 100cqw); }
-    .bar { top: calc(1208 / 786 * 100cqw); height: calc(21 / 786 * 100cqw); border-radius: 99px; overflow: clip; background: #E6E8EC; box-shadow: 0 0 0 calc(3 / 786 * 100cqw) #F2F4F5; }
+    .bar { top: calc(1204 / 786 * 100cqw); height: calc(21 / 786 * 100cqw); border-radius: 99px; overflow: clip; background: #E6E8EC; box-shadow: 0 0 0 calc(3 / 786 * 100cqw) #F2F4F5; }
     .bar::before { content: ''; position: absolute; inset: 0 43.6% 0 0; border-radius: 99px; background: var(--expensive); }
     .bar::after { content: ''; position: absolute; inset: 0 auto 0 calc(50% - 2 / 786 * 100cqw); width: calc(4 / 786 * 100cqw); background: rgb(90 122 132 / .4); }
-    .plot { top: calc(1484 / 786 * 100cqw); height: calc(132 / 786 * 100cqw); background: #F2F4F5; }
+    .plot { top: calc(1480 / 786 * 100cqw); height: calc(132 / 786 * 100cqw); background: #F2F4F5; }
     .plot svg { width: 100%; height: 100%; overflow: visible; clip-path: inset(-20% -3% -10%); }
     .plot .halo { fill: var(--expensive); opacity: .18; transform-box: fill-box; transform-origin: center; }
     .basis.waiting .bar::before { transform: translateX(-101%); }
@@ -176,8 +176,8 @@
     .shade { background: rgb(26 61 72 / .5); opacity: 0; }
     .sheet { position: absolute; inset: calc(var(--top) / 786 * 100cqw) 0 0; overflow: clip; background: white; border-radius: 6.4cqw 6.4cqw 0 0; transform: translateY(101%); }
     .glass .sheet .cased { top: calc((var(--top) + 24) / -786 * 100cqw); }
-    .input-sheet { --top: 150; }
-    .purchase-sheet { --top: 622; }
+    .input-sheet { --top: 215; }
+    .purchase-sheet { --top: 582; }
     .island { position: absolute; top: calc(24 / 786 * 100cqw); left: calc(270 / 786 * 100cqw); width: calc(246 / 786 * 100cqw); height: calc(74 / 786 * 100cqw); border-radius: 99px; background: black; }
     .touch { position: absolute; top: calc(1550 / 786 * 100cqw); left: calc(341 / 786 * 100cqw); width: calc(104 / 786 * 100cqw); aspect-ratio: 1; border-radius: 50%; background: rgb(255 255 255 / .55); opacity: 0; }
     /* waiting은 아직 화면에 들어오지 않은 장면이다. 스크립트가 없으면 움직임이 끝난 모습으로 보인다. */
@@ -197,7 +197,7 @@
     .ask:has(#photo:checked, #manual:checked) .speech,
     .ask:not(:has(#photo:checked)) .photo,
     .ask:not(:has(#manual:checked)) .manual { display: none; }
-    .compare h2 { font-size: clamp(42px, 4.7vw, 68px); }
+    .compare h2 { font-size: clamp(38px, 4.1vw, 60px); }
     .comparison { display: grid; gap: 20px; margin: 34px 0; font-size: clamp(19px, 1.6vw, 24px); }
     .comparison div { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; }
     .comparison div::after { content: ''; margin-top: 8px; height: 12px; width: 100%; border-radius: 6px; background: var(--expensive); }
@@ -205,7 +205,7 @@
     .comparison div + div::after { width: calc(830 / 896 * 100%); background: var(--muted); }
     .comparison dt { font-weight: 650; }
     .comparison dd { font-weight: 720; line-height: 1.12; }
-    .comparison .number { font-size: clamp(54px, 5.2vw, 78px); vertical-align: -0.04em; }
+    .comparison .number { font-size: clamp(54px, 5.2vw, 78px); vertical-align: -0.04em; letter-spacing: -.03em; margin-right: .06em; }
     .verdict { display: inline-block; }
     .comparison div:first-child dd, .verdict { color: var(--expensive); }
     .compare.level { background: var(--wash); }
@@ -255,7 +255,7 @@
     .fresh { width: min(92%, 760px); margin: 38px auto 0; text-align: left; }
     .fresh div { display: grid; grid-template-columns: 1fr 1fr auto; align-items: center; gap: 20px; padding: 18px 0; border-top: 1px solid var(--line); }
     .fresh dt { font-size: 22px; font-weight: 700; }
-    .fresh dd { font-size: 21px; font-weight: 650; }
+    .fresh dd { font-size: 21px; font-weight: 650; font-variant-numeric: tabular-nums; }
     .fresh small { display: block; font-size: 16px; font-weight: 500; }
     .fresh .rating { min-width: 174px; padding: 9px 14px; border-radius: 14px; font-weight: 710; text-align: center; }
     .download { padding: 96px 24px 120px; text-align: center; color: white; background: var(--ink); }
@@ -348,7 +348,7 @@
       .small-break { display: block; }
       .hero > p, .catalog p, .download p { margin-top: 19px; font-size: clamp(17px, 4.65vw, 21px); }
       .stores { gap: 8px; margin: 26px auto 0; width: min(88vw, 360px); }
-      .stores button { flex: 1; gap: 6px; min-width: 0; min-height: 54px; padding: 0 clamp(12px, 4.2vw, 20px); font-size: clamp(15px, 4.15vw, 17px); }
+      .stores button { flex: 1; gap: 6px; min-width: 0; min-height: 54px; padding: 0 clamp(8px, 4.2vw, 20px); white-space: nowrap; font-size: clamp(15px, 4.15vw, 17px); }
       .store-icon { width: 20px; height: 20px; }
       .hero-product { --width: min(82vw, 365px); height: calc(var(--width) * 1.145); margin-top: 48px; }
       .scene { display: flex; align-items: center; flex-direction: column; padding: 104px 0 0; gap: 40px; }
@@ -424,15 +424,15 @@
       </div>
       <figure class="hero-product">
         <img class="hero-screen" src="assets/screens/result-expensive.webp" alt="신라면 5개입 4,480원은 개당 약 896원으로 마트 기준가보다 8% 비싼 편이에요." width="834" height="1756" fetchpriority="high">
-        <div class="question" aria-hidden="true"><img src="assets/items/ramen.svg" alt=""><p>신라면 <span class="number">5</span>개입<br><span class="number">4,480</span>원이면 어때?</p></div>
-        <div class="answer" aria-hidden="true"><img src="assets/mascot/happy-white.svg" alt=""><p>개당 <span class="number">896</span>원으로<br>기준가보다 <strong><span class="number">8%</span> 비싸요.</strong></p></div>
+        <div class="question" aria-hidden="true"><img src="assets/items/ramen.svg" alt=""><p>신라면 5개입<br>4,480원이면 어때?</p></div>
+        <div class="answer" aria-hidden="true"><img src="assets/mascot/happy-white.svg" alt=""><p>개당 896원으로<br>기준가보다 <strong>8% 비싸요.</strong></p></div>
       </figure>
     </section>
 
     <div class="story" id="how">
       <section class="scene ask">
         <div class="copy">
-          <h2 class="speech">신라면 <span class="number">5</span>개입에<br><span class="number">4,480</span>원이라면?</h2>
+          <h2 class="speech">신라면 5개입에<br>4,480원이라면?</h2>
           <h2 class="photo">영수증만 찍어도<br>한 번에 판정해요</h2>
           <h2 class="manual">가격표에 적힌 대로<br>직접 입력해요</h2>
           <p class="plain">마트에서 가격표를 보고 망설여질 때,<br>가느미에게 물어봐요.</p>
@@ -442,7 +442,7 @@
               <svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0m-7 7v4m-4 0h8"/></svg>
               말로 물어보기
               <input type="radio" name="method" checked aria-controls="preview" aria-label="말로 물어보기" aria-describedby="speech-note">
-              <span id="speech-note">“신라면 <span class="number">5</span>개입 <span class="number">4,480</span>원이면 괜찮아?”처럼 말하거나 글로 써요.</span>
+              <span id="speech-note">“신라면 5개입 4,480원이면 괜찮아?”처럼 말하거나 글로 써요.</span>
             </label>
             <label class="method">
               <svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h3l2-3h6l2 3h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/></svg>
@@ -477,15 +477,15 @@
 
       <section class="scene compare">
         <div class="copy">
-          <h2>마트 기준가보다<br><span class="verdict"><span class="number">8%</span> 비싼 편이에요</span></h2>
-          <p>신라면 <span class="number">5</span>개입 <span class="number">4,480</span>원을<br>한 개 가격으로 바꿔 비교해요.</p>
+          <h2>마트 기준가보다<br><span class="verdict">8% 비싼 편이에요</span></h2>
+          <p>신라면 5개입 4,480원을<br>한 개 가격으로 바꿔 비교해요.</p>
           <dl class="comparison">
             <div><dt>내가 본 가격</dt><dd>개당 <span class="number">896</span>원</dd></div>
             <div><dt>마트 기준가</dt><dd>개당 <span class="number">830</span>원</dd></div>
           </dl>
           <div class="online">
-            <p>같은 <span class="number">4,480</span>원도 온라인에선 <strong>보통</strong>이에요.<br>온라인 기준가가 개당 <span class="number">870</span>원이거든요.</p>
-            <small>기준가 대비 <span class="number">+3.0%</span> · <span class="number">11</span>월 <span class="number">7</span>일 수집한 판매글 <span class="number">28</span>개 기준</small>
+            <p>같은 4,480원도 온라인에선 <strong>보통</strong>이에요.<br>온라인 기준가가 개당 870원이거든요.</p>
+            <small>기준가 대비 +3.0% · 11월 7일 수집한 판매글 28개 기준</small>
           </div>
         </div>
         <div class="frame" role="img" aria-label="가느미의 답변: 마트 기준가보다 8% 비싸요. 온라인 기준가는 개당 870원으로 차이가 3.0%라 보통이에요.">
@@ -502,20 +502,20 @@
 
       <section class="scene basis">
         <div class="copy">
-          <h2>개당 <span class="number">830</span>원,<br>어떻게 정했을까요?</h2>
-          <p>한국소비자원이 <span class="number">10</span>월 <span class="number">9</span>일~<span class="number">23</span>일에 전국 <strong><span class="number">316</span>곳</strong>에서 조사한 신라면 가격의 중앙값이에요. <span class="number">5</span>개입에 <strong><span class="number">4,150</span>원</strong>이에요.</p>
+          <h2>개당 830원,<br>어떻게 정했을까요?</h2>
+          <p>한국소비자원이 10월 9일~23일에 전국 <strong>316곳</strong>에서 조사한 신라면 가격의 중앙값이에요. 5개입에 <strong>4,150원</strong>이에요.</p>
           <div class="gauge">
             <p class="marker">신라면 <span class="number">+8%</span></p>
             <dl class="scale" aria-label="기준가와의 차이에 따른 판정">
-              <div class="cheap"><dt>저렴한 편</dt><dd><span class="number">−5%</span> 미만</dd></div>
-              <div class="normal"><dt>보통</dt><dd><span class="number">±5%</span> 이내</dd></div>
-              <div class="expensive"><dt>비싼 편</dt><dd><span class="number">+5%</span> 초과</dd></div>
+              <div class="cheap"><dt>저렴한 편</dt><dd>−5% 미만</dd></div>
+              <div class="normal"><dt>보통</dt><dd>±5% 이내</dd></div>
+              <div class="expensive"><dt>비싼 편</dt><dd>+5% 초과</dd></div>
             </dl>
           </div>
           <dl class="source" aria-label="가격 출처와 갱신 주기">
-            <div><dt>한국소비자원 참가격</dt><dd><span class="number">2</span>주마다</dd></div>
+            <div><dt>한국소비자원 참가격</dt><dd>2주마다</dd></div>
             <div><dt>한국농수산식품유통공사 KAMIS</dt><dd>평일마다</dd></div>
-            <div><dt>국가데이터처 온라인 수집 가격</dt><dd>매일<small>약 <span class="number">11</span>일 전 가격</small></dd></div>
+            <div><dt>국가데이터처 온라인 수집 가격</dt><dd>매일<small>약 11일 전 가격</small></dd></div>
           </dl>
         </div>
         <div class="frame" role="img" aria-label="분석 결과: 내가 본 가격 개당 896원과 기준가 830원을 비교한 막대, 최근 3개월 가격 추이, 조사 매장 316곳 중 297곳이 이보다 싸게 판다는 요약">
@@ -543,7 +543,7 @@
         <div class="copy">
           <h2>장을 보고 나면<br>산 가격을 기록해요</h2>
           <p><strong>‘이 가격에 샀어요’</strong>를 누르고 실제로 결제한 금액과 구매일을 확인해요.</p>
-          <div class="record"><img src="assets/items/ramen.svg" alt=""><p>신라면 <span class="number">5</span>개입 <span class="number">4,480</span>원<br>기준가보다 약 <span class="number">330</span>원 비싸게 샀어요.</p></div>
+          <div class="record"><img src="assets/items/ramen.svg" alt=""><p>신라면 5개입 4,480원<br>기준가보다 약 330원 비싸게 샀어요.</p></div>
           <p>산 가격을 기록하면 이번 달에 얼마나 아꼈는지 가늠이 알려 줘요.</p>
         </div>
         <div class="frame" role="img" aria-label="이 가격에 샀어요 시트에서 신라면 5개입 결제 금액 4,480원과 구매일을 확인하고 기록하는 화면">
@@ -570,16 +570,16 @@
       </div>
       <div class="assortment">
         <h2>라면부터<br class="small-break"> 생활용품까지</h2>
-        <p>품목 <span class="number">230</span>여 개, 상품 <span class="number">580</span>여 개를 비교해요.</p>
+        <p>품목 230여 개, 상품 580여 개를 비교해요.</p>
         <dl class="fresh" aria-label="KAMIS 기준 신선식품 가격 비교 예시">
           <div>
-            <dt>배추 <span class="number">1</span>포기<small>KAMIS</small></dt>
-            <dd><span class="number">3,190</span>원<small>기준가 <span class="number">3,480</span>원</small></dd>
+            <dt>배추 1포기<small>KAMIS</small></dt>
+            <dd>3,190원<small>기준가 3,480원</small></dd>
             <dd class="rating cheap"><span class="number">−8%</span> 저렴한 편</dd>
           </div>
           <div>
-            <dt>계란 <span class="number">30</span>구<small>KAMIS</small></dt>
-            <dd><span class="number">8,900</span>원<small>기준가 <span class="number">8,700</span>원</small></dd>
+            <dt>계란 30구<small>KAMIS</small></dt>
+            <dd>8,900원<small>기준가 8,700원</small></dd>
             <dd class="rating normal"><span class="number">+2%</span> 보통</dd>
           </div>
         </dl>
