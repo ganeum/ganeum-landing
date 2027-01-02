@@ -160,7 +160,8 @@
     .compare .turns img:nth-child(3) { clip-path: inset(83.4% 0 11.4%); }
     .page { background: white; }
     .page .scroll { transform: translateY(calc(var(--scroll, 0) / -786 * 100cqw)); }
-    .save { --scroll: 822; }
+    .trend { --scroll: 288; }
+    .save { --scroll: 1106; }
     .page .head { position: absolute; inset: 0 0 auto; height: calc(224 / 786 * 100cqw); overflow: clip; }
     .live { position: absolute; inset: 0; }
     /* 캡처에 그려진 그래프를 카드 색으로 덮고, 같은 캡처의 그 부분을 움직이며 다시 그린다. 좌표는 너비 786px 기준이다. */
@@ -169,8 +170,9 @@
     .redraw img { top: calc(var(--y) / -786 * 100cqw); left: calc(var(--x) / -786 * 100cqw); width: 100cqw; max-width: none; }
     .stores-line { --x: 66; --y: 1014; --w: 656; --h: 90; }
     .my-place { --x: 440; --y: 930; --w: 282; --h: 84; }
-    .year-line { --x: 66; --y: 1238; --w: 490; --h: 286; }
-    .my-price { --x: 556; --y: 1360; --w: 166; --h: 156; }
+    .trend .my-place { --x: 140; --w: 300; }
+    .year-line { --x: 66; --y: 1512; --w: 490; --h: 286; }
+    .my-price { --x: 556; --y: 1634; --w: 166; --h: 156; }
     .waiting :is(.stores-line, .year-line) i { clip-path: inset(0 100% 0 0); }
     .waiting :is(.my-place, .my-price) i { opacity: 0; transform: translateY(-5cqw); }
     .shade { background: rgb(26 61 72 / .5); opacity: 0; }
@@ -179,7 +181,7 @@
     .input-sheet { --top: 224; }
     .purchase-sheet { --top: 586; }
     .island { position: absolute; top: calc(24 / 786 * 100cqw); left: calc(270 / 786 * 100cqw); width: calc(246 / 786 * 100cqw); height: calc(74 / 786 * 100cqw); border-radius: 99px; background: black; }
-    .touch { position: absolute; top: calc(1372 / 786 * 100cqw); left: calc(341 / 786 * 100cqw); width: calc(104 / 786 * 100cqw); aspect-ratio: 1; border-radius: 50%; background: rgb(255 255 255 / .55); opacity: 0; }
+    .touch { position: absolute; top: calc(1362 / 786 * 100cqw); left: calc(341 / 786 * 100cqw); width: calc(104 / 786 * 100cqw); aspect-ratio: 1; border-radius: 50%; background: rgb(255 255 255 / .55); opacity: 0; }
     /* waiting은 아직 화면에 들어오지 않은 장면이다. 스크립트가 없으면 움직임이 끝난 모습으로 보인다. */
     .ask:has(#photo:checked) :is(.blank, .turns img),
     .compare:not(.waiting) :is(.blank, .turns img) { opacity: 1; transform: none; }
@@ -294,9 +296,9 @@
       .ask:has(#photo:checked) .turns img,
       .compare .turns img { transition: opacity .3s var(--wait), transform .6s var(--ease) var(--wait); }
       .seen .stores-line i { transition: clip-path 1.1s cubic-bezier(.33, .6, .4, 1) .15s; }
-      .seen .year-line i { transition: clip-path 1.9s cubic-bezier(.45, .2, .4, 1) .15s; }
+      .seen .year-line i { transition: clip-path 1.9s cubic-bezier(.45, .2, .4, 1) .95s; }
       .seen .my-place i { transition: opacity .25s 1.1s, transform .5s var(--ease) 1.1s; }
-      .seen .my-price i { transition: opacity .25s 1.9s, transform .5s var(--ease) 1.9s; }
+      .seen .my-price i { transition: opacity .25s 2.7s, transform .5s var(--ease) 2.7s; }
       .save .shade, .save .sheet { transition-delay: .55s; }
       .save.seen .touch { animation: press .55s ease-out .1s; }
       .gauge:not(.resting) .scale { transition: clip-path .75s var(--glide) .15s; }
@@ -381,7 +383,7 @@
       .ask .frame { aspect-ratio: 1 / 1.84; }
       .compare .frame { aspect-ratio: 1 / 1.1; }
       .basis .frame { aspect-ratio: 1 / 1.64; }
-      .trend .frame { aspect-ratio: 1 / 1.52; }
+      .trend .frame { aspect-ratio: 1 / 1.82; }
       .trend { --scroll: 462; }
       .save .frame { aspect-ratio: 1 / 1.62; align-content: end; margin-bottom: 104px; mask-image: linear-gradient(transparent, black 15%); }
       .catalog { padding: 88px 0; background: white; }
@@ -546,7 +548,7 @@
       <section class="scene trend">
         <div class="copy">
           <h2>배추 2,850원,<br>지금이 쌀 때일까요?</h2>
-          <p>지난 1년 가격을 그래프로 보여 줘요. 배추 한 포기가 2,850원이면 최근 기준가보다 <strong>14% 싸요.</strong></p>
+          <p>배추 한 포기가 2,850원이면 시장과 마트 42곳 중 <strong>35곳보다 싸요.</strong> 지난 1년 가격도 그래프로 보여 줘요.</p>
           <dl class="source" aria-label="배추 한 포기의 지난 1년 가격">
             <div><dt>가장 비쌀 때</dt><dd><span>9월 28일</span><strong>6,419원</strong></dd></div>
             <div><dt>가장 쌀 때</dt><dd><span>11월 20일</span><strong>2,300원</strong></dd></div>
@@ -554,11 +556,13 @@
           </dl>
           <p>KAMIS가 조사한 실제 가격이에요.</p>
         </div>
-        <div class="frame" role="img" aria-label="분석 결과: 배추 1포기 2,850원은 기준가 3,325원보다 14% 저렴한 편이에요. 최근 1년 가격 그래프는 가을에 가장 높이 올랐다가 11월에 2,300원까지 내려갔어요.">
+        <div class="frame" role="img" aria-label="분석 결과: 배추 1포기 2,850원은 기준가 3,325원보다 14% 저렴한 편이에요. 시장과 마트 42곳 중 35곳이 이보다 비싸게 팔아요. 최근 1년 가격 그래프는 가을에 가장 높이 올랐다가 11월에 2,300원까지 내려갔어요.">
           <div class="phone"><div class="glass">
             <div class="page">
               <div class="live scroll">
                 <img src="assets/screens/result-cabbage.webp" decoding="sync" alt="">
+                <div class="redraw stores-line"><i><img src="assets/screens/result-cabbage.webp" decoding="sync" alt=""></i></div>
+                <div class="redraw my-place"><i><img src="assets/screens/result-cabbage.webp" decoding="sync" alt=""></i></div>
                 <div class="redraw year-line"><i><img src="assets/screens/result-cabbage.webp" decoding="sync" alt=""></i></div>
                 <div class="redraw my-price"><i><img src="assets/screens/result-cabbage.webp" decoding="sync" alt=""></i></div>
               </div>
@@ -661,7 +665,7 @@
 
     // cue가 화면 아래에서 rise(%)만큼 올라오면 앱 화면이 움직인다. 구매 기록은 누를 버튼이 보여야 시작한다.
     function playPhones() {
-      for (const [cue, rise] of [['.compare .phone', 38], ['.stores-line', 24], ['.year-line', 20], ['.save .touch', 5]]) {
+      for (const [cue, rise] of [['.compare .phone', 38], ['.stores-line', 24], ['.trend .stores-line', 34], ['.save .touch', 5]]) {
         const target = document.querySelector(cue);
         const scene = target.closest('.scene');
         if (scene.getBoundingClientRect().top < innerHeight) continue;
