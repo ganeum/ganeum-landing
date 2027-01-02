@@ -188,12 +188,12 @@
     .ask:has(#manual:checked) .shade, .save:not(.waiting) .shade { opacity: 1; }
     .ask:has(#manual:checked) .sheet, .save:not(.waiting) .sheet { transform: none; }
     .spoken { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-    .methods { margin-top: 36px; max-width: 440px; }
+    .methods { margin-top: 36px; max-width: 490px; }
     .method { display: grid; grid-template-columns: 25px 1fr 22px; align-items: center; gap: 12px 14px; padding: 17px 0; border-bottom: 1px solid var(--line); font-size: 21px; font-weight: 680; cursor: pointer; }
     .method:has(:checked) { color: var(--teal); }
     .method svg { width: 25px; height: 25px; }
     .method input { accent-color: var(--teal); width: 20px; height: 20px; margin: 0; cursor: pointer; }
-    .method > span { grid-column: 2 / -1; color: var(--muted); font-size: 18px; font-weight: 500; }
+    .method > span { grid-column: 2 / -1; color: var(--muted); font-size: 18px; font-weight: 500; text-wrap: balance; }
     .method input:not(:checked) + span { display: none; }
     .ask:has(#photo:checked, #manual:checked) .plain,
     .ask:has(#photo:checked, #manual:checked) .speech,
