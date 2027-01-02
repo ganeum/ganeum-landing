@@ -112,7 +112,7 @@
       height: calc(var(--width) * .90);
       margin: clamp(50px, 7svh, 84px) auto 0;
     }
-    .hero-screen { width: 100%; height: auto; }
+    .hero-product .phone { width: 100%; }
     .question, .answer {
       position: absolute;
       display: flex;
@@ -134,52 +134,54 @@
     .story { --gutter: max(4%, 50% - 555px); position: relative; }
     .scene { display: grid; grid-template-columns: 1fr 1fr; align-items: center; min-height: clamp(680px, 100svh, 940px); padding: clamp(110px, 15svh, 170px) var(--gutter); }
     .compare { background: var(--expensive-bg); }
-    .save { background: var(--wash); }
+    .trend { background: var(--cheap-bg); }
     .copy { grid-column: 2; grid-row: 1; padding-left: clamp(16px, 3vw, 54px); }
     h2 { font-size: clamp(42px, 4.1vw, 62px); }
     .copy > p { max-width: 22em; margin-top: 24px; font-size: clamp(19px, 1.55vw, 23px); font-weight: 520; line-height: 1.55; color: var(--muted); }
-    .compare .copy > p, .save .copy > p { color: var(--ink); }
+    .compare .copy > p, .trend .copy > p { color: var(--ink); }
     .copy strong { color: var(--ink); font-weight: 710; }
     .frame { grid-column: 1; grid-row: 1; display: grid; place-items: center; }
     .phone { position: relative; width: min(400px, 42svh, 92%); aspect-ratio: 834 / 1756; background: #15191B; border-radius: 15.5% / 7.36%; }
     .glass { position: absolute; inset: calc(24 / 1756 * 100%) calc(24 / 834 * 100%); container-type: size; overflow: clip; background: white; border-radius: 13.4% / 6.18%; }
     .glass img { position: absolute; top: 0; left: 0; width: 100%; height: auto; }
-    .glass .cased { top: calc(-24 / 786 * 100cqw); left: calc(-24 / 786 * 100cqw); width: calc(834 / 786 * 100cqw); max-width: none; }
     .talk, .page, .shade, .blank, .turns { position: absolute; inset: 0; }
     .talk { background: white; }
-    /* 대화 머리(위 225px)와 입력창(아래 1521px부터)은 남기고 본문만 비운다. */
-    .blank { top: calc(226 / 786 * 100cqw); bottom: auto; height: calc(1294 / 786 * 100cqw); background: white; opacity: 0; }
+    /* 대화 머리(위 228px)와 입력창(아래 1514px부터)은 남기고 본문만 비운다. */
+    .blank { top: calc(229 / 786 * 100cqw); bottom: auto; height: calc(1284 / 786 * 100cqw); background: white; opacity: 0; }
     .turns img { opacity: 0; transform: translateY(5cqw); }
     .turns img:nth-child(1) { --wait: .12s; }
     .turns img:nth-child(2) { --wait: .5s; }
     .turns img:nth-child(3) { --wait: .85s; }
-    .ask .turns img:nth-child(1) { clip-path: inset(13.4% 0 60.6%); }
-    .ask .turns img:nth-child(2) { clip-path: inset(39.7% 0 54.7%); }
-    .ask .turns img:nth-child(3) { clip-path: inset(45.3% 0 22.4%); }
-    .compare .turns img:nth-child(1) { clip-path: inset(14% 0 79.6%); }
-    .compare .turns img:nth-child(2) { clip-path: inset(20.4% 0 52.4%); }
-    .compare .turns img:nth-child(3) { clip-path: inset(83.9% 0 10.9%); }
+    .ask .turns img:nth-child(1) { clip-path: inset(14.4% 0 72.4%); }
+    .ask .turns img:nth-child(2) { clip-path: inset(27.8% 0 44.6%); }
+    .ask .turns img:nth-child(3) { clip-path: inset(83.4% 0 11.4%); }
+    .compare .turns img:nth-child(1) { clip-path: inset(14.4% 0 79.1%); }
+    .compare .turns img:nth-child(2) { clip-path: inset(21% 0 51.5%); }
+    .compare .turns img:nth-child(3) { clip-path: inset(83.4% 0 11.4%); }
     .page { background: white; }
-    .page .scroll { transform: translateY(calc(var(--scroll, 1256) / -786 * 100cqw)); }
+    .page .scroll { transform: translateY(calc(var(--scroll, 0) / -786 * 100cqw)); }
+    .trend { --scroll: 288; }
+    .save { --scroll: 1106; }
     .page .head { position: absolute; inset: 0 0 auto; height: calc(224 / 786 * 100cqw); overflow: clip; }
-    /* 캡처(너비 786px)에서 막대는 (72, 1204), 추이 그래프는 (72, 1480)에 있다. 같은 자리에 움직이는 것을 덮는다. */
-    .live { position: absolute; inset: 0; --scroll: 725; }
-    .bar, .plot { position: absolute; left: calc(72 / 786 * 100cqw); width: calc(642 / 786 * 100cqw); }
-    .bar { top: calc(1204 / 786 * 100cqw); height: calc(21 / 786 * 100cqw); border-radius: 99px; overflow: clip; background: #E6E8EC; box-shadow: 0 0 0 calc(3 / 786 * 100cqw) #F2F4F5; }
-    .bar::before { content: ''; position: absolute; inset: 0 43.6% 0 0; border-radius: 99px; background: var(--expensive); }
-    .bar::after { content: ''; position: absolute; inset: 0 auto 0 calc(50% - 2 / 786 * 100cqw); width: calc(4 / 786 * 100cqw); background: rgb(90 122 132 / .4); }
-    .plot { top: calc(1480 / 786 * 100cqw); height: calc(132 / 786 * 100cqw); background: #F2F4F5; }
-    .plot svg { width: 100%; height: 100%; overflow: visible; clip-path: inset(-20% -3% -10%); }
-    .plot .halo { fill: var(--expensive); opacity: .18; transform-box: fill-box; transform-origin: center; }
-    .basis.waiting .bar::before { transform: translateX(-101%); }
-    .basis.waiting .plot svg { clip-path: inset(-20% 100% -10% -3%); }
+    .live { position: absolute; inset: 0; }
+    /* 캡처에 그려진 그래프를 카드 색으로 덮고, 같은 캡처의 그 부분을 움직이며 다시 그린다. 좌표는 너비 786px 기준이다. */
+    .redraw { position: absolute; top: calc(var(--y) / 786 * 100cqw); left: calc(var(--x) / 786 * 100cqw); width: calc(var(--w) / 786 * 100cqw); height: calc(var(--h) / 786 * 100cqw); overflow: clip; background: #F2F4F7; }
+    .redraw i { position: absolute; inset: 0; overflow: clip; clip-path: inset(0); }
+    .redraw img { top: calc(var(--y) / -786 * 100cqw); left: calc(var(--x) / -786 * 100cqw); width: 100cqw; max-width: none; }
+    .stores-line { --x: 66; --y: 1014; --w: 656; --h: 90; }
+    .my-place { --x: 440; --y: 930; --w: 282; --h: 84; }
+    .trend .my-place { --x: 140; --w: 300; }
+    .year-line { --x: 66; --y: 1512; --w: 490; --h: 286; }
+    .my-price { --x: 556; --y: 1634; --w: 166; --h: 156; }
+    .waiting :is(.stores-line, .year-line) i { clip-path: inset(0 100% 0 0); }
+    .waiting :is(.my-place, .my-price) i { opacity: 0; transform: translateY(-5cqw); }
     .shade { background: rgb(26 61 72 / .5); opacity: 0; }
     .sheet { position: absolute; inset: calc(var(--top) / 786 * 100cqw) 0 0; overflow: clip; background: white; border-radius: 6.4cqw 6.4cqw 0 0; transform: translateY(101%); }
-    .glass .sheet .cased { top: calc((var(--top) + 24) / -786 * 100cqw); }
-    .input-sheet { --top: 215; }
-    .purchase-sheet { --top: 582; }
+    .sheet img { top: calc(var(--top) / -786 * 100cqw); }
+    .input-sheet { --top: 224; }
+    .purchase-sheet { --top: 586; }
     .island { position: absolute; top: calc(24 / 786 * 100cqw); left: calc(270 / 786 * 100cqw); width: calc(246 / 786 * 100cqw); height: calc(74 / 786 * 100cqw); border-radius: 99px; background: black; }
-    .touch { position: absolute; top: calc(1550 / 786 * 100cqw); left: calc(341 / 786 * 100cqw); width: calc(104 / 786 * 100cqw); aspect-ratio: 1; border-radius: 50%; background: rgb(255 255 255 / .55); opacity: 0; }
+    .touch { position: absolute; top: calc(1362 / 786 * 100cqw); left: calc(341 / 786 * 100cqw); width: calc(104 / 786 * 100cqw); aspect-ratio: 1; border-radius: 50%; background: rgb(255 255 255 / .55); opacity: 0; }
     /* waiting은 아직 화면에 들어오지 않은 장면이다. 스크립트가 없으면 움직임이 끝난 모습으로 보인다. */
     .ask:has(#photo:checked) :is(.blank, .turns img),
     .compare:not(.waiting) :is(.blank, .turns img) { opacity: 1; transform: none; }
@@ -193,7 +195,7 @@
     .method input { accent-color: var(--teal); width: 20px; height: 20px; margin: 0; cursor: pointer; }
     .method > span { grid-column: 2 / -1; color: var(--muted); font-size: 18px; font-weight: 500; }
     .method input:not(:checked) + span { display: none; }
-    .ask:has(#photo:checked) .plain,
+    .ask:has(#photo:checked, #manual:checked) .plain,
     .ask:has(#photo:checked, #manual:checked) .speech,
     .ask:not(:has(#photo:checked)) .photo,
     .ask:not(:has(#manual:checked)) .manual { display: none; }
@@ -230,6 +232,7 @@
     .cheap { background: var(--cheap-bg); color: var(--cheap); }
     .normal { background: var(--wash); color: var(--teal); }
     .expensive { background: var(--expensive-bg); color: var(--expensive); }
+    .band-note { margin-top: 14px; font-size: 16px; color: var(--muted); }
     .scale dt { font-size: 20px; font-weight: 730; }
     .scale dd { margin-top: 4px; font-size: 16px; font-weight: 550; color: var(--ink); }
     .source { margin-top: 32px; display: grid; gap: 10px; font-size: 18px; }
@@ -237,6 +240,11 @@
     .source dt { font-weight: 640; }
     .source dd { text-align: right; color: var(--muted); flex-shrink: 0; }
     .source small { display: block; font-size: 15px; }
+    .trend .source div { border-color: rgb(26 61 72 / .14); }
+    .trend .source dd { color: var(--ink); }
+    .trend .source dd span { margin-right: 10px; color: var(--muted); }
+    .trend .source strong { font-weight: 730; font-variant-numeric: tabular-nums; }
+    .trend .source + p { margin-top: 14px; font-size: 16px; color: var(--muted); }
     .record { display: flex; align-items: center; gap: 16px; margin-top: 32px; font-size: clamp(19px, 1.65vw, 24px); font-weight: 690; }
     .record img { width: 64px; }
     .catalog { padding: 100px 0; background: var(--card); text-align: center; overflow: clip; }
@@ -279,7 +287,7 @@
       :root { scroll-behavior: smooth; }
       .stores button { transition: background-color .2s, color .2s, transform .2s; }
       .stores button:active, .method:active { transform: scale(.98); }
-      .hero-screen { animation: rise .9s var(--ease) backwards; }
+      .hero-product .phone { animation: rise .9s var(--ease) backwards; }
       .question { transform-origin: 100% 0; animation: say .5s var(--ease) .45s backwards; }
       .answer { transform-origin: 0 0; animation: say .5s var(--ease) 1.15s backwards; }
       .sheet { transition: transform .62s var(--glide); }
@@ -287,9 +295,10 @@
       .blank, .turns img { transition: opacity .2s, transform .2s; }
       .ask:has(#photo:checked) .turns img,
       .compare .turns img { transition: opacity .3s var(--wait), transform .6s var(--ease) var(--wait); }
-      .basis.seen .bar::before { transition: transform .9s cubic-bezier(.22, .8, .3, 1) .15s; }
-      .basis.seen .plot svg { transition: clip-path 1.3s cubic-bezier(.33, .6, .4, 1) .55s; }
-      .basis.seen .halo { animation: halo 1s ease-in-out 1.8s 4 alternate; }
+      .seen .stores-line i { transition: clip-path 1.1s cubic-bezier(.33, .6, .4, 1) .15s; }
+      .seen .year-line i { transition: clip-path 1.9s cubic-bezier(.45, .2, .4, 1) .95s; }
+      .seen .my-place i { transition: opacity .25s 1.1s, transform .5s var(--ease) 1.1s; }
+      .seen .my-price i { transition: opacity .25s 2.7s, transform .5s var(--ease) 2.7s; }
       .save .shade, .save .sheet { transition-delay: .55s; }
       .save.seen .touch { animation: press .55s ease-out .1s; }
       .gauge:not(.resting) .scale { transition: clip-path .75s var(--glide) .15s; }
@@ -314,7 +323,6 @@
     @keyframes swap { from { opacity: .15; transform: translateY(10px); } }
     @keyframes stamp { from { transform: scale(1.14); } }
     @keyframes press { from { opacity: 0; transform: scale(1.5); } 45% { opacity: 1; transform: none; } to { opacity: 0; transform: scale(.9); } }
-    @keyframes halo { to { opacity: .35; transform: scale(1.6); } }
     @keyframes drift { to { transform: translateX(calc(-100% / 3)); } }
     @keyframes nod { 25% { transform: rotate(-7deg); } 60% { transform: rotate(4deg); } }
     @media (max-width: 1200px) {
@@ -372,9 +380,11 @@
       .scale dd { font-size: clamp(12px, 3.65vw, 15px); }
       .frame { position: relative; width: min(79vw, 328px); min-height: 0; overflow: clip; align-items: start; }
       .phone { width: 100%; }
-      .ask .frame { aspect-ratio: 1 / 1.64; }
+      .ask .frame { aspect-ratio: 1 / 1.84; }
       .compare .frame { aspect-ratio: 1 / 1.1; }
-      .basis .frame { aspect-ratio: 1 / 1.58; }
+      .basis .frame { aspect-ratio: 1 / 1.64; }
+      .trend .frame { aspect-ratio: 1 / 1.82; }
+      .trend { --scroll: 462; }
       .save .frame { aspect-ratio: 1 / 1.62; align-content: end; margin-bottom: 104px; mask-image: linear-gradient(transparent, black 15%); }
       .catalog { padding: 88px 0; background: white; }
       .pause { margin-top: 20px; background: var(--card); }
@@ -423,7 +433,10 @@
         <button type="button" aria-label="Google Play에서 가늠 내려받기"><svg class="store-icon" aria-hidden="true"><use href="#google-play"/></svg>Google Play</button>
       </div>
       <figure class="hero-product">
-        <img class="hero-screen" src="assets/screens/result-expensive.webp" alt="신라면 5개입 4,480원은 개당 약 896원으로 마트 기준가보다 8% 비싼 편이에요." width="834" height="1756" fetchpriority="high">
+        <div class="phone" role="img" aria-label="분석 결과: 신라면 5개입 4,480원은 개당 896원으로 마트 기준가보다 8% 비싼 편이에요."><div class="glass">
+          <img src="assets/screens/result-ramen.webp" width="1179" height="2556" fetchpriority="high" alt="">
+          <i class="island"></i>
+        </div></div>
         <div class="question" aria-hidden="true"><img src="assets/items/ramen.svg" alt=""><p>신라면 5개입<br>4,480원이면 어때?</p></div>
         <div class="answer" aria-hidden="true"><img src="assets/mascot/happy-white.svg" alt=""><p>개당 896원으로<br>기준가보다 <strong>8% 비싸요.</strong></p></div>
       </figure>
@@ -433,10 +446,11 @@
       <section class="scene ask">
         <div class="copy">
           <h2 class="speech">신라면 5개입에<br>4,480원이라면?</h2>
-          <h2 class="photo">영수증만 찍어도<br>한 번에 판정해요</h2>
+          <h2 class="photo">가격표만 찍어도<br>바로 판정해요</h2>
           <h2 class="manual">가격표에 적힌 대로<br>직접 입력해요</h2>
-          <p class="plain">마트에서 가격표를 보고 망설여질 때,<br>가느미에게 물어봐요.</p>
-          <p class="photo">장을 보고 나서 영수증을 보내면,<br>비싸게 산 물건을 알려 줘요.</p>
+          <p class="plain">마트에서 가격표를 보고 망설여질 때,<br>장보기 도우미 가느미에게 물어봐요.</p>
+          <p class="photo">상품 이름과 가격을 옮겨 적지 않아도<br>가느미가 읽고 비교해요.</p>
+          <p class="manual">말하거나 사진을 찍기 어려울 때는<br>상품을 골라 비교할 수 있어요.</p>
           <div class="methods" role="radiogroup" aria-label="가늠에 물어보는 방법">
             <label class="method">
               <svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0m-7 7v4m-4 0h8"/></svg>
@@ -448,7 +462,7 @@
               <svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h3l2-3h6l2 3h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/></svg>
               사진 찍기
               <input type="radio" name="method" id="photo" aria-controls="preview" aria-label="사진 찍기" aria-describedby="photo-note">
-              <span id="photo-note">영수증이나 가격표의 글자를 휴대폰에서 읽어요. 사진은 서버로 보내지 않아요.</span>
+              <span id="photo-note">가격표의 글자를 휴대폰에서 읽어요. 사진은 서버로 보내지 않아요.</span>
             </label>
             <label class="method">
               <svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 15 12-12a2 2 0 0 1 3 0l2 2a2 2 0 0 1 0 3L9 20l-6 1 1-6Zm10-10 5 5"/></svg>
@@ -460,16 +474,16 @@
         </div>
         <div class="frame" id="preview" aria-live="polite">
           <p class="spoken speech">가느미에게 말하거나 글로 물어볼 수 있는 대화창</p>
-          <p class="spoken photo">영수증 사진에서 배추, 신라면, 계란을 읽고 3개 중 1개를 비싸게 샀다고 알려 주는 가느미</p>
-          <p class="spoken manual">품목, 규격, 수량, 판매가격을 직접 입력하는 화면</p>
+          <p class="spoken photo">가격표 사진에서 신라면 5개입 4,480원을 읽고 마트 기준가보다 8% 비싸다고 알려 주는 가느미</p>
+          <p class="spoken manual">카테고리, 품목, 상품과 규격을 골라 직접 입력하는 화면</p>
           <div class="phone" aria-hidden="true"><div class="glass">
             <div class="talk">
               <img src="assets/screens/chat-empty.webp" decoding="sync" alt="">
               <i class="blank"></i>
-              <div class="turns"><img src="assets/screens/chat-receipt.webp" decoding="sync" alt=""><img src="assets/screens/chat-receipt.webp" decoding="sync" alt=""><img src="assets/screens/chat-receipt.webp" decoding="sync" alt=""></div>
+              <div class="turns"><img src="assets/screens/chat-tag.webp" decoding="sync" alt=""><img src="assets/screens/chat-tag.webp" decoding="sync" alt=""><img src="assets/screens/chat-tag.webp" decoding="sync" alt=""></div>
             </div>
             <i class="shade"></i>
-            <div class="sheet input-sheet"><img class="cased" src="assets/screens/input.webp" decoding="sync" alt=""></div>
+            <div class="sheet input-sheet"><img src="assets/screens/input.webp" decoding="sync" alt=""></div>
             <i class="island"></i>
           </div></div>
         </div>
@@ -485,7 +499,7 @@
           </dl>
           <div class="online">
             <p>같은 4,480원도 온라인에선 <strong>보통</strong>이에요.<br>온라인 기준가가 개당 870원이거든요.</p>
-            <small>기준가 대비 +3.0% · 11월 7일 수집한 판매글 28개 기준</small>
+            <small>기준가 대비 +3.0%, 11월 7일 수집한 판매글 28개 기준</small>
           </div>
         </div>
         <div class="frame" role="img" aria-label="가느미의 답변: 마트 기준가보다 8% 비싸요. 온라인 기준가는 개당 870원으로 차이가 3.0%라 보통이에요.">
@@ -503,36 +517,56 @@
       <section class="scene basis">
         <div class="copy">
           <h2>개당 830원,<br>어떻게 정했을까요?</h2>
-          <p>한국소비자원이 10월 9일~23일에 전국 <strong>316곳</strong>에서 조사한 신라면 가격의 중앙값이에요. 5개입에 <strong>4,150원</strong>이에요.</p>
+          <p>한국소비자원이 조사한 매장 <strong>316곳</strong>을 신라면이 싼 순서로 세우고, 한가운데 있는 가격을 골랐어요. 5개입에 <strong>4,150원</strong>이에요.</p>
           <div class="gauge">
             <p class="marker">신라면 <span class="number">+8%</span></p>
             <dl class="scale" aria-label="기준가와의 차이에 따른 판정">
-              <div class="cheap"><dt>저렴한 편</dt><dd>−5% 미만</dd></div>
-              <div class="normal"><dt>보통</dt><dd>±5% 이내</dd></div>
-              <div class="expensive"><dt>비싼 편</dt><dd>+5% 초과</dd></div>
+              <div class="cheap"><dt>저렴한 편</dt><dd>−5% 이하</dd></div>
+              <div class="normal"><dt>보통</dt><dd>±5% 미만</dd></div>
+              <div class="expensive"><dt>비싼 편</dt><dd>+5% 이상</dd></div>
             </dl>
+            <p class="band-note">‘보통’의 폭은 품목마다 달라요. 가격이 자주 오르내리는 배추는 ±10% 정도예요.</p>
           </div>
           <dl class="source" aria-label="가격 출처와 갱신 주기">
-            <div><dt>한국소비자원 참가격</dt><dd>2주마다</dd></div>
+            <div><dt>한국소비자원 참가격</dt><dd>2~6주마다</dd></div>
             <div><dt>한국농수산식품유통공사 KAMIS</dt><dd>평일마다</dd></div>
-            <div><dt>국가데이터처 온라인 수집 가격</dt><dd>매일<small>약 11일 전 가격</small></dd></div>
+            <div><dt>국가데이터처 온라인 수집 가격</dt><dd>매일<small>약 11일 늦게 들어와요</small></dd></div>
           </dl>
         </div>
-        <div class="frame" role="img" aria-label="분석 결과: 내가 본 가격 개당 896원과 기준가 830원을 비교한 막대, 최근 3개월 가격 추이, 조사 매장 316곳 중 297곳이 이보다 싸게 판다는 요약">
+        <div class="frame" role="img" aria-label="분석 결과: 매장 316곳 중 297곳이 이보다 싸게 팔아요. 매장을 싼 순서로 세운 그래프에서 내가 본 가격 896원은 비싼 쪽 끝에 있어요.">
+          <div class="phone"><div class="glass">
+            <img src="assets/screens/result-ramen.webp" decoding="sync" alt="">
+            <div class="live">
+              <div class="redraw stores-line"><i><img src="assets/screens/result-ramen.webp" decoding="sync" alt=""></i></div>
+              <div class="redraw my-place"><i><img src="assets/screens/result-ramen.webp" decoding="sync" alt=""></i></div>
+            </div>
+            <i class="island"></i>
+          </div></div>
+        </div>
+      </section>
+
+      <section class="scene trend">
+        <div class="copy">
+          <h2>배추 2,850원,<br>지금이 쌀 때일까요?</h2>
+          <p>배추 한 포기가 2,850원이면 시장과 마트 42곳 중 <strong>35곳보다 싸요.</strong> 지난 1년 가격도 그래프로 보여 줘요.</p>
+          <dl class="source" aria-label="배추 한 포기의 지난 1년 가격">
+            <div><dt>가장 비쌀 때</dt><dd><span>9월 28일</span><strong>6,419원</strong></dd></div>
+            <div><dt>가장 쌀 때</dt><dd><span>11월 20일</span><strong>2,300원</strong></dd></div>
+            <div><dt>최근 기준가</dt><dd><span>12월 31일</span><strong>3,325원</strong></dd></div>
+          </dl>
+          <p>KAMIS가 조사한 실제 가격이에요.</p>
+        </div>
+        <div class="frame" role="img" aria-label="분석 결과: 배추 1포기 2,850원은 기준가 3,325원보다 14% 저렴한 편이에요. 시장과 마트 42곳 중 35곳이 이보다 비싸게 팔아요. 최근 1년 가격 그래프는 가을에 가장 높이 올랐다가 11월에 2,300원까지 내려갔어요.">
           <div class="phone"><div class="glass">
             <div class="page">
               <div class="live scroll">
-                <img src="assets/screens/result-long.webp" decoding="sync" alt="">
-                <i class="bar"></i>
-                <div class="plot"><svg viewBox="0 0 642 132" aria-hidden="true">
-                  <defs><linearGradient id="trend" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#C0453A" stop-opacity=".25"/><stop offset="1" stop-color="#C0453A" stop-opacity="0"/></linearGradient></defs>
-                  <path d="M0 47h642" stroke="#5A7A84" stroke-opacity=".5" stroke-width="1.6" stroke-dasharray="8 6"/>
-                  <path d="M16 13 138 64 260 39 382 72 504 30 626 47V128H16Z" fill="url(#trend)"/>
-                  <path d="M16 13 138 64 260 39 382 72 504 30 626 47" fill="none" stroke="#C0453A" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
-                  <circle class="halo" cx="626" cy="47" r="14"/><circle cx="626" cy="47" r="7" fill="#C0453A"/><circle cx="626" cy="47" r="3" fill="white"/>
-                </svg></div>
+                <img src="assets/screens/result-cabbage.webp" decoding="sync" alt="">
+                <div class="redraw stores-line"><i><img src="assets/screens/result-cabbage.webp" decoding="sync" alt=""></i></div>
+                <div class="redraw my-place"><i><img src="assets/screens/result-cabbage.webp" decoding="sync" alt=""></i></div>
+                <div class="redraw year-line"><i><img src="assets/screens/result-cabbage.webp" decoding="sync" alt=""></i></div>
+                <div class="redraw my-price"><i><img src="assets/screens/result-cabbage.webp" decoding="sync" alt=""></i></div>
               </div>
-              <div class="head"><img src="assets/screens/result-long.webp" decoding="sync" alt=""></div>
+              <div class="head"><img src="assets/screens/result-cabbage.webp" decoding="sync" alt=""></div>
             </div>
             <i class="island"></i>
           </div></div>
@@ -543,18 +577,18 @@
         <div class="copy">
           <h2>장을 보고 나면<br>산 가격을 기록해요</h2>
           <p><strong>‘이 가격에 샀어요’</strong>를 누르고 실제로 결제한 금액과 구매일을 확인해요.</p>
-          <div class="record"><img src="assets/items/ramen.svg" alt=""><p>신라면 5개입 4,480원<br>기준가보다 약 330원 비싸게 샀어요.</p></div>
+          <div class="record"><img src="assets/items/napa-cabbage.svg" alt=""><p>배추 1포기 2,850원<br>기준가보다 약 480원 싸게 샀어요.</p></div>
           <p>산 가격을 기록하면 이번 달에 얼마나 아꼈는지 가늠이 알려 줘요.</p>
         </div>
-        <div class="frame" role="img" aria-label="이 가격에 샀어요 시트에서 신라면 5개입 결제 금액 4,480원과 구매일을 확인하고 기록하는 화면">
+        <div class="frame" role="img" aria-label="이 가격에 샀어요 시트에서 배추 1포기 결제 금액 2,850원과 구매일을 확인하고 기록하는 화면">
           <div class="phone"><div class="glass">
             <div class="page">
-              <img class="scroll" src="assets/screens/result-long.webp" decoding="sync" alt="">
-              <div class="head"><img src="assets/screens/result-long.webp" decoding="sync" alt=""></div>
+              <img class="scroll" src="assets/screens/result-cabbage.webp" decoding="sync" alt="">
+              <div class="head"><img src="assets/screens/result-cabbage.webp" decoding="sync" alt=""></div>
             </div>
             <i class="touch"></i>
             <i class="shade"></i>
-            <div class="sheet purchase-sheet"><img class="cased" src="assets/screens/purchase.webp" decoding="sync" alt=""></div>
+            <div class="sheet purchase-sheet"><img src="assets/screens/purchase.webp" decoding="sync" alt=""></div>
             <i class="island"></i>
           </div></div>
         </div>
@@ -571,11 +605,11 @@
       <div class="assortment">
         <h2>라면부터<br class="small-break"> 생활용품까지</h2>
         <p>품목 230여 개, 상품 580여 개를 비교해요.</p>
-        <dl class="fresh" aria-label="KAMIS 기준 신선식품 가격 비교 예시">
+        <dl class="fresh" aria-label="품목별 가격 비교 예시">
           <div>
-            <dt>배추 1포기<small>KAMIS</small></dt>
-            <dd>3,190원<small>기준가 3,480원</small></dd>
-            <dd class="rating cheap"><span class="number">−8%</span> 저렴한 편</dd>
+            <dt>도브 뷰티바 4개<small>참가격</small></dt>
+            <dd>5,350원<small>기준가 6,090원</small></dd>
+            <dd class="rating cheap"><span class="number">−12%</span> 저렴한 편</dd>
           </div>
           <div>
             <dt>계란 30구<small>KAMIS</small></dt>
@@ -607,7 +641,7 @@
   </main>
   <footer>
     <span class="brand"><img src="assets/mascot/happy-white.svg" alt="">가늠</span>
-    <p class="notes">화면 속 가격은 예시예요.<a href="https://toss.im/tossface/copyright">품목 이모지: 토스페이스 © Viva Republica</a></p>
+    <p class="notes">배추 시세를 뺀 화면 속 가격은 예시예요.<a href="https://toss.im/tossface/copyright">품목 이모지: 토스페이스 © Viva Republica</a></p>
   </footer>
   <p class="toast" role="status"></p>
   <script>
@@ -631,7 +665,7 @@
 
     // cue가 화면 아래에서 rise(%)만큼 올라오면 앱 화면이 움직인다. 구매 기록은 누를 버튼이 보여야 시작한다.
     function playPhones() {
-      for (const [cue, rise] of [['.compare .phone', 38], ['.basis .plot', 20], ['.save .touch', 5]]) {
+      for (const [cue, rise] of [['.compare .phone', 38], ['.stores-line', 24], ['.trend .stores-line', 34], ['.save .touch', 5]]) {
         const target = document.querySelector(cue);
         const scene = target.closest('.scene');
         if (scene.getBoundingClientRect().top < innerHeight) continue;
@@ -675,7 +709,7 @@
       });
     }
 
-    // 기준가 830원에서 896원으로 오르다가, +5%를 넘는 순간 판정 색이 바뀐다.
+    // 기준가 830원에서 896원으로 오르다가, +5%가 되는 순간 판정 색이 바뀐다.
     function climbToVerdict() {
       const compare = document.querySelector('.compare');
       const comparison = compare.querySelector('.comparison');
@@ -684,7 +718,7 @@
       const show = value => {
         price.textContent = Math.round(value);
         comparison.style.setProperty('--price', value);
-        compare.classList.toggle('level', value <= basePrice * 1.05);
+        compare.classList.toggle('level', value < basePrice * 1.05);
       };
       whenSeen(compare, {rootMargin: '100% 0px'}, () => {
         if (compare.getBoundingClientRect().top < innerHeight) return;
@@ -706,7 +740,7 @@
       const show = gap => {
         gapText.textContent = `${gap >= .5 ? '+' : ''}${Math.round(gap)}%`;
         gauge.style.setProperty('--gap', gap);
-        gauge.classList.toggle('near', gap <= 5);
+        gauge.classList.toggle('near', gap < 5);
       };
       show(0);
       gauge.classList.add('resting');
